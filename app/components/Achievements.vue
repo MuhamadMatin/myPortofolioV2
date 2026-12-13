@@ -76,7 +76,7 @@ const scrollTrack = (offset: number) => {
       tabindex="0"
       role="region"
       aria-label="Featured achievements and certifications horizontal gallery"
-      class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-5 md:scroll-pl-10 lg:scroll-pl-14 px-5 md:px-10 lg:px-14 pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent"
+      class="flex gap-5 overflow-x-auto scrollbar-none snap-x snap-mandatory scroll-pl-5 md:scroll-pl-10 lg:scroll-pl-14 px-5 md:px-10 lg:px-14 pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent"
       @keydown.left.prevent="scrollTrack(-360)"
       @keydown.right.prevent="scrollTrack(360)"
     >
