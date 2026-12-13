@@ -24,29 +24,17 @@ import { experiences } from "~/data/portfolio";
     >
       <article
         v-for="item in experiences"
-        :key="item.index"
+        :key="`${item.company}-${item.period}`"
         class="-mx-5 px-5 md:-mx-10 md:px-10 lg:-mx-14 lg:px-14 py-7 md:py-8 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors duration-200 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
       >
         <div class="md:col-span-4">
-          <div class="flex items-center justify-between md:block mb-1">
-            <span
-              class="font-mono text-xs leading-none tracking-widest text-neutral-500"
-            >
-              {{ item.index }}
-            </span>
-            <span
-              class="font-mono text-xs leading-snug tracking-wide text-neutral-500 md:hidden"
-            >
-              {{ item.period }}
-            </span>
-          </div>
           <h3
             class="text-base md:text-lg font-normal leading-snug tracking-tight text-neutral-900 dark:text-neutral-50"
           >
             {{ item.company }}
           </h3>
           <p
-            class="hidden md:block font-mono text-xs leading-snug tracking-wide text-neutral-500 mt-1"
+            class="font-mono text-xs leading-snug tracking-wide text-neutral-500 mt-1"
           >
             {{ item.period }}
           </p>
@@ -54,7 +42,7 @@ import { experiences } from "~/data/portfolio";
 
         <div class="md:col-span-8">
           <p
-            class="font-mono text-xs leading-snug tracking-wide text-teal-600 dark:text-teal-400 mb-2"
+            class="font-mono hover:text-teal-600 dark:hover:text-teal-400 dark:text-neutral-400 mb-2 w-fit"
           >
             {{ item.role }}
           </p>

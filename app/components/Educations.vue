@@ -24,7 +24,7 @@ import { educations } from "~/data/portfolio";
     >
       <article
         v-for="item in educations"
-        :key="item.index"
+        :key="item.institution"
         class="-mx-5 px-5 md:-mx-10 md:px-10 lg:-mx-14 lg:px-14 py-7 md:py-8 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors duration-200 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
       >
         <div class="md:col-span-4">
