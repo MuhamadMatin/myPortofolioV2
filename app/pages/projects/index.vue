@@ -27,7 +27,7 @@ setPageMeta({
             class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
-          <span>Back to home</span>
+          <p>Back to home</p>
         </NuxtLink>
 
         <header class="mb-10 md:mb-14 max-w-2xl">
@@ -35,9 +35,9 @@ setPageMeta({
             class="text-3xl md:text-4xl font-normal leading-tight tracking-tighter text-theme-text mb-4"
           >
             Projects
-            <span class="block text-theme-muted">
+            <p class="block text-theme-muted">
               Selected client work, side projects, and practice apps.
-            </span>
+            </p>
           </h1>
           <p
             class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary"
@@ -70,12 +70,12 @@ setPageMeta({
               <div
                 class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
               >
-                <span class="tracking-wide text-theme-accent">
+                <p class="tracking-wide text-theme-accent">
                   {{ project.category }}
-                </span>
-                <span class="text-theme-muted">
+                </p>
+                <p class="text-theme-muted">
                   {{ project.status }}
-                </span>
+                </p>
               </div>
 
               <h2
@@ -85,7 +85,7 @@ setPageMeta({
                   :to="`/projects/${project.slug}`"
                   class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
-                  <span>{{ project.title }}</span>
+                  <p>{{ project.title }}</p>
                   <Icon
                     name="lucide:chevron-right"
                     class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5"
@@ -117,7 +117,7 @@ setPageMeta({
                     :class="tech.colorClass"
                     aria-hidden="true"
                   />
-                  <span>{{ tech.name }}</span>
+                  <p>{{ tech.name }}</p>
                 </li>
               </ul>
 
@@ -133,7 +133,7 @@ setPageMeta({
                   rel="noopener noreferrer"
                   class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
-                  <span>Demo</span>
+                  <p>Demo</p>
                   <Icon
                     name="lucide:arrow-up-right"
                     class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
@@ -148,7 +148,7 @@ setPageMeta({
                   rel="noopener noreferrer"
                   class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
-                  <span>Code</span>
+                  <p>Code</p>
                   <Icon
                     name="lucide:arrow-up-right"
                     class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"

@@ -47,7 +47,7 @@ setPageMeta({
               class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
               aria-hidden="true"
             />
-            <span>All achievements</span>
+            <p>All achievements</p>
           </NuxtLink>
         </div>
 
@@ -125,7 +125,7 @@ setPageMeta({
             rel="noopener noreferrer"
             class="group inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-theme-cta-bg text-theme-cta-text hover:bg-theme-accent hover:text-theme-cta-hover-text font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
-            <span>Verify Credential</span>
+            <p>Verify Credential</p>
             <Icon
               name="lucide:arrow-up-right"
               class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"

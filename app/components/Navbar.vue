@@ -1,58 +1,58 @@
 <script setup lang="ts">
-import { navItems } from '~/data/portfolio'
+import { navItems } from "~/data/portfolio";
 
 interface Props {
-  activeSection?: string
+  activeSection?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  activeSection: ''
-})
+  activeSection: "",
+});
 
-const route = useRoute()
-const { themeLabel, themeIcon, nextThemeLabel, toggleTheme } = useTheme()
-const observedSection = ref<string>('home')
+const route = useRoute();
+const { themeLabel, themeIcon, nextThemeLabel, toggleTheme } = useTheme();
+const observedSection = ref<string>("home");
 
 const currentSection = computed<string>(() => {
-  if (props.activeSection) return props.activeSection
-  if (route.path.startsWith('/projects')) return 'projects'
-  if (route.path.startsWith('/achievements')) return 'achievements'
-  return observedSection.value
-})
+  if (props.activeSection) return props.activeSection;
+  if (route.path.startsWith("/projects")) return "projects";
+  if (route.path.startsWith("/achievements")) return "achievements";
+  return observedSection.value;
+});
 
-let observer: IntersectionObserver | null = null
+let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
-  if (route.path !== '/') return
+  if (route.path !== "/") return;
 
   const sectionElements = navItems
     .map((item) => document.getElementById(item.id))
-    .filter((el): el is HTMLElement => el !== null)
+    .filter((el): el is HTMLElement => el !== null);
 
-  if (sectionElements.length === 0) return
+  if (sectionElements.length === 0) return;
 
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          observedSection.value = entry.target.id
+          observedSection.value = entry.target.id;
         }
       }
     },
-    { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
-  )
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 },
+  );
 
   for (const el of sectionElements) {
-    observer.observe(el)
+    observer.observe(el);
   }
-})
+});
 
 onUnmounted(() => {
   if (observer) {
-    observer.disconnect()
-    observer = null
+    observer.disconnect();
+    observer = null;
   }
-})
+});
 </script>
 
 <template>
@@ -75,20 +75,20 @@ onUnmounted(() => {
             : 'text-theme-muted hover:text-theme-accent-nav'
         "
       >
-        <span
+        <p
           aria-hidden="true"
           class="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-theme-accent transition-opacity duration-200"
           :class="currentSection === item.id ? 'opacity-100' : 'opacity-0'"
-        />
+        ></p>
 
         <Icon :name="item.icon" class="w-5 h-5 lg:hidden" aria-hidden="true" />
-        <span class="font-mono text-xs leading-none lg:hidden">
+        <p class="font-mono text-xs leading-none lg:hidden">
           {{ item.mobileLabel }}
-        </span>
+        </p>
 
-        <span class="hidden lg:inline font-mono text-xs tracking-wide">
+        <p class="hidden lg:inline font-mono text-xs tracking-wide">
           {{ item.desktopLabel }}
-        </span>
+        </p>
       </NuxtLink>
     </nav>
 

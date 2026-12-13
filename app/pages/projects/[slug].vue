@@ -45,7 +45,7 @@ setPageMeta({
               class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
               aria-hidden="true"
             />
-            <span>All projects</span>
+            <p>All projects</p>
           </NuxtLink>
         </div>
 
@@ -58,7 +58,7 @@ setPageMeta({
         </header>
 
         <div
-          class="aspect-video mb-8 border border-theme-border bg-theme-elevated overflow-hidden"
+          class="mb-8 border border-theme-border bg-theme-elevated overflow-hidden"
         >
           <NuxtImg
             :src="project.image"
@@ -105,7 +105,7 @@ setPageMeta({
                     :class="tech.colorClass"
                     aria-hidden="true"
                   />
-                  <span>{{ tech.name }}</span>
+                  <p>{{ tech.name }}</p>
                 </li>
               </ul>
             </dd>
@@ -124,7 +124,7 @@ setPageMeta({
             rel="noopener noreferrer"
             class="group inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-theme-cta-bg text-theme-cta-text hover:bg-theme-accent hover:text-theme-cta-hover-text font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
-            <span>Live Demo</span>
+            <p>Live Demo</p>
             <Icon
               name="lucide:arrow-up-right"
               class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
@@ -139,7 +139,7 @@ setPageMeta({
             rel="noopener noreferrer"
             class="group inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
-            <span>Source Code</span>
+            <p>Source Code</p>
             <Icon
               name="lucide:arrow-up-right"
               class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"

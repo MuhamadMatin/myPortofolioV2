@@ -60,7 +60,7 @@ import { experiences } from "~/data/portfolio";
                 :class="tech.colorClass"
                 aria-hidden="true"
               />
-              <span>{{ tech.name }}</span>
+              <p>{{ tech.name }}</p>
             </li>
           </ul>
         </div>

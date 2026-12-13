@@ -28,7 +28,7 @@ const scrollToTop = () => {
       @click="toggleTheme"
     >
       <Icon :name="themeIcon" class="w-4 h-4" aria-hidden="true" />
-      <span>{{ themeLabel }}</span>
+      <p>{{ themeLabel }}</p>
     </button>
 
     <div class="px-5 md:px-10 lg:px-14 -mb-2 md:-mb-4">

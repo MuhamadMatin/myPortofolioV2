@@ -43,7 +43,7 @@ setPageMeta({
             class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
-          <span>Back to home</span>
+          <p>Back to home</p>
         </NuxtLink>
 
         <header class="mb-8 md:mb-12 max-w-2xl">
@@ -51,9 +51,9 @@ setPageMeta({
             class="text-3xl md:text-4xl font-normal leading-tight tracking-tighter text-theme-text mb-4"
           >
             Achievements &amp; Certifications
-            <span class="block text-theme-muted">
+            <p class="block text-theme-muted">
               Awards and course certificates.
-            </span>
+            </p>
           </h1>
           <p
             class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary"
@@ -107,16 +107,16 @@ setPageMeta({
               <div
                 class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
               >
-                <span
+                <p
                   :class="
                     item.position ? 'text-theme-accent' : 'text-theme-muted'
                   "
                 >
                   {{ item.position ?? item.badge }}
-                </span>
-                <span class="truncate text-theme-muted">
+                </p>
+                <p class="truncate text-theme-muted">
                   {{ item.credential }}
-                </span>
+                </p>
               </div>
 
               <h2
@@ -126,7 +126,7 @@ setPageMeta({
                   :to="`/achievements/${item.slug}`"
                   class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
-                  <span>{{ item.title }}</span>
+                  <p>{{ item.title }}</p>
                   <Icon
                     name="lucide:chevron-right"
                     class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5"
@@ -146,9 +146,7 @@ setPageMeta({
             <div
               class="pt-4 border-t border-theme-border flex items-center justify-between gap-3 font-mono text-xs leading-snug tracking-wide text-theme-muted"
             >
-              <span class="truncate"
-                >{{ item.organizer }} {{ item.period }}</span
-              >
+              <p class="truncate">{{ item.organizer }} {{ item.period }}</p>
               <NuxtLink
                 v-if="item.credentialUrl"
                 :to="item.credentialUrl"
@@ -157,7 +155,7 @@ setPageMeta({
                 rel="noopener noreferrer"
                 class="group shrink-0 inline-flex items-center gap-0.5 text-theme-secondary hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
               >
-                <span>Verify</span>
+                <p>Verify</p>
                 <Icon
                   name="lucide:arrow-up-right"
                   class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
