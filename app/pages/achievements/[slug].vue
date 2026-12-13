@@ -35,9 +35,7 @@ useSeoMeta({
         v-if="achievement"
         class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24 max-w-4xl"
       >
-        <div
-          class="flex flex-wrap items-center gap-4 mb-8 font-mono text-xs text-neutral-500"
-        >
+        <div class="mb-8 font-mono text-xs text-neutral-500">
           <NuxtLink
             to="/achievements"
             class="inline-flex items-center gap-2 min-h-11 hover:text-teal-600 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
@@ -45,37 +43,18 @@ useSeoMeta({
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
             <span>All achievements</span>
           </NuxtLink>
-          <span aria-hidden="true">·</span>
-          <NuxtLink
-            to="/"
-            class="inline-flex items-center min-h-11 hover:text-teal-600 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
-          >
-            Home
-          </NuxtLink>
         </div>
 
-        <header class="mb-10">
-          <p
-            class="font-mono text-xs leading-none tracking-widest text-teal-600 dark:text-teal-400 mb-3"
-          >
-            {{ achievement.position ?? achievement.badge }} ·
-            {{ achievement.organizer }} · {{ achievement.period }}
-          </p>
+        <header class="mb-8">
           <h1
-            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-neutral-900 dark:text-neutral-50 mb-4"
+            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-neutral-900 dark:text-neutral-50"
           >
             {{ achievement.title }}
           </h1>
-          <p
-            v-if="achievement.category"
-            class="text-sm md:text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400"
-          >
-            Category: {{ achievement.category }}
-          </p>
         </header>
 
         <div
-          class="aspect-video mb-10 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 overflow-hidden"
+          class="aspect-video mb-8 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 overflow-hidden"
         >
           <NuxtImg
             :src="achievement.image"
@@ -83,6 +62,13 @@ useSeoMeta({
             class="w-full h-full object-cover"
           />
         </div>
+
+        <p
+          v-if="achievement.category"
+          class="text-sm md:text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400 mb-8"
+        >
+          Category: {{ achievement.category }}
+        </p>
 
         <dl
           class="border-t border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-800 font-mono text-xs"

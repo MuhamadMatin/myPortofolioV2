@@ -41,18 +41,11 @@ useSeoMeta({
         </NuxtLink>
 
         <header class="mb-8 md:mb-12 max-w-2xl">
-          <p
-            class="font-mono text-xs leading-none tracking-widest text-teal-600 dark:text-teal-400 mb-3"
-          >
-            ARCHIVE · {{ achievements.length }} CREDENTIALS
-          </p>
           <h1
             class="text-3xl md:text-4xl font-normal leading-tight tracking-tighter text-neutral-900 dark:text-neutral-50 mb-4"
           >
             Achievements &amp; Certifications
-            <span class="text-neutral-500"
-              >— milestones &amp; credentials.</span
-            >
+            <p class="text-neutral-500">milestones &amp; credentials.</p>
           </h1>
           <p
             class="text-sm md:text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400"
