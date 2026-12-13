@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { projects } from '~/data/portfolio'
+import { projects } from "~/data/portfolio";
 
 useSeoMeta({
-  title: 'Projects — muhamadmatin.my.id',
+  title: "Projects — muhamadmatin.my.id",
   description:
-    'All 14 full-stack web engineering projects, SaaS boilerplates, and interactive web applications built by Muhamad Matin.'
-})
+    "All 14 full-stack web engineering projects, SaaS boilerplates, and interactive web applications built by Muhamad Matin.",
+});
 </script>
 
 <template>
@@ -18,7 +18,7 @@ useSeoMeta({
       <div class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24">
         <NuxtLink
           to="/"
-          class="inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
+          class="inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
         >
           <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
           <span>Back to home</span>
@@ -57,20 +57,24 @@ useSeoMeta({
                   :alt="project.title"
                   loading="lazy"
                   sizes="sm:95vw md:46vw lg:460px"
-                  class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover"
                 />
               </NuxtLink>
 
-              <div class="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
+              <div
+                class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
+              >
                 <span class="tracking-wide text-theme-accent">
-                  {{ project.metricValue ?? project.category }}
+                  {{ project.category }}
                 </span>
                 <span class="text-theme-muted">
                   {{ project.status }}
                 </span>
               </div>
 
-              <h2 class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2">
+              <h2
+                class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2"
+              >
                 <NuxtLink
                   :to="`/projects/${project.slug}`"
                   class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
@@ -93,11 +97,14 @@ useSeoMeta({
             </div>
 
             <div class="pt-4 border-t border-theme-border space-y-4">
-              <ul class="flex flex-wrap gap-1.5" aria-label="Project tech stack">
+              <ul
+                class="flex flex-wrap gap-1.5"
+                aria-label="Project tech stack"
+              >
                 <li
                   v-for="tech in project.stack"
                   :key="tech.name"
-                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
+                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:cursor-pointer hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
                 >
                   <Icon
                     :name="tech.icon"

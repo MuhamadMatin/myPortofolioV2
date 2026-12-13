@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { projects, type ProjectItem } from '~/data/portfolio'
+import { projects, type ProjectItem } from "~/data/portfolio";
 
-const route = useRoute()
-const slug = computed<string>(() => String(route.params.slug ?? ''))
+const route = useRoute();
+const slug = computed<string>(() => String(route.params.slug ?? ""));
 
 const project = computed<ProjectItem | undefined>(() =>
-  projects.find((item) => item.slug === slug.value)
-)
+  projects.find((item) => item.slug === slug.value),
+);
 
 if (!project.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Project not found'
-  })
+    statusMessage: "Project not found",
+  });
 }
 
 useSeoMeta({
-  title: () => `${project.value?.title ?? 'Project'} — muhamadmatin.my.id`,
-  description: () => project.value?.summary ?? '',
-  ogImage: () => project.value?.image ?? ''
-})
+  title: () => `${project.value?.title ?? "Project"} — muhamadmatin.my.id`,
+  description: () => project.value?.summary ?? "",
+  ogImage: () => project.value?.image ?? "",
+});
 </script>
 
 <template>
@@ -36,7 +36,7 @@ useSeoMeta({
         <div class="mb-8 font-mono text-xs text-theme-muted">
           <NuxtLink
             to="/projects"
-            class="inline-flex items-center gap-2 min-h-11 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
             <span>All projects</span>
@@ -71,30 +71,15 @@ useSeoMeta({
           class="border-t border-theme-border divide-y divide-theme-border font-mono text-xs"
         >
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="uppercase tracking-widest text-theme-muted">
-              Category
-            </dt>
+            <dt class="uppercase tracking-widest text-theme-muted">Category</dt>
             <dd class="sm:col-span-2 text-theme-text">
               {{ project.category }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="uppercase tracking-widest text-theme-muted">
-              Status
-            </dt>
+            <dt class="uppercase tracking-widest text-theme-muted">Status</dt>
             <dd class="sm:col-span-2 text-theme-text">
               {{ project.status }}
-            </dd>
-          </div>
-          <div
-            v-if="project.metricValue"
-            class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2"
-          >
-            <dt class="uppercase tracking-widest text-theme-muted">
-              {{ project.metricLabel ?? 'Highlight' }}
-            </dt>
-            <dd class="sm:col-span-2 text-theme-accent">
-              {{ project.metricValue }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-start">
@@ -106,7 +91,7 @@ useSeoMeta({
                 <li
                   v-for="tech in project.stack"
                   :key="tech.name"
-                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
+                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:cursor-pointer hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
                 >
                   <Icon
                     :name="tech.icon"

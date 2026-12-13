@@ -37,7 +37,7 @@ useSeoMeta({
         <div class="mb-8 font-mono text-xs text-theme-muted">
           <NuxtLink
             to="/achievements"
-            class="inline-flex items-center gap-2 min-h-11 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
             <span>All achievements</span>

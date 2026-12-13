@@ -1,23 +1,27 @@
 <script setup lang="ts">
-import { achievements } from '~/data/portfolio'
+import { achievements } from "~/data/portfolio";
 
-const selectedOrganizer = ref<string>('All')
+const selectedOrganizer = ref<string>("All");
 
 const organizers = computed<string[]>(() => {
-  const unique = Array.from(new Set(achievements.map((item) => item.organizer)))
-  return ['All', ...unique]
-})
+  const unique = Array.from(
+    new Set(achievements.map((item) => item.organizer)),
+  );
+  return ["All", ...unique];
+});
 
 const filteredAchievements = computed(() => {
-  if (selectedOrganizer.value === 'All') return achievements
-  return achievements.filter((item) => item.organizer === selectedOrganizer.value)
-})
+  if (selectedOrganizer.value === "All") return achievements;
+  return achievements.filter(
+    (item) => item.organizer === selectedOrganizer.value,
+  );
+});
 
 useSeoMeta({
-  title: 'Achievements & Certifications — muhamadmatin.my.id',
+  title: "Achievements & Certifications — muhamadmatin.my.id",
   description:
-    'All 27 awards, microgrants, and verified engineering certifications earned by Muhamad Matin.'
-})
+    "All 27 awards, microgrants, and verified engineering certifications earned by Muhamad Matin.",
+});
 </script>
 
 <template>
@@ -30,7 +34,7 @@ useSeoMeta({
       <div class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24">
         <NuxtLink
           to="/"
-          class="inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
+          class="inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
         >
           <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
           <span>Back to home</span>
@@ -62,7 +66,7 @@ useSeoMeta({
             v-for="organizer in organizers"
             :key="organizer"
             type="button"
-            class="min-h-10 px-3.5 py-1.5 rounded-full border font-mono text-xs tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="min-h-10 px-3.5 py-1.5 rounded-full border font-mono text-xs tracking-wide hover:cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             :class="
               selectedOrganizer === organizer
                 ? 'border-theme-cta-bg bg-theme-cta-bg text-theme-cta-text'
@@ -90,12 +94,18 @@ useSeoMeta({
                   :alt="item.title"
                   loading="lazy"
                   sizes="sm:95vw md:46vw lg:460px"
-                  class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover"
                 />
               </NuxtLink>
 
-              <div class="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
-                <span :class="item.position ? 'text-theme-accent' : 'text-theme-muted'">
+              <div
+                class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
+              >
+                <span
+                  :class="
+                    item.position ? 'text-theme-accent' : 'text-theme-muted'
+                  "
+                >
                   {{ item.position ?? item.badge }}
                 </span>
                 <span class="truncate text-theme-muted">
@@ -103,7 +113,9 @@ useSeoMeta({
                 </span>
               </div>
 
-              <h2 class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2">
+              <h2
+                class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2"
+              >
                 <NuxtLink
                   :to="`/achievements/${item.slug}`"
                   class="group/link inline-flex items-baseline gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
@@ -129,7 +141,9 @@ useSeoMeta({
             <div
               class="pt-4 border-t border-theme-border flex items-center justify-between gap-3 font-mono text-xs leading-snug tracking-wide text-theme-muted"
             >
-              <span class="truncate">{{ item.organizer }} · {{ item.period }}</span>
+              <span class="truncate"
+                >{{ item.organizer }} · {{ item.period }}</span
+              >
               <NuxtLink
                 v-if="item.credentialUrl"
                 :to="item.credentialUrl"
