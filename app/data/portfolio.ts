@@ -258,18 +258,18 @@ export const navItems: NavItem[] = [
     icon: "lucide:briefcase",
   },
   {
-    id: "projects",
-    href: "/#projects",
-    mobileLabel: "Proj",
-    desktopLabel: "Projects",
-    icon: "lucide:folder-open",
-  },
-  {
     id: "education",
     href: "/#education",
     mobileLabel: "Edu",
     desktopLabel: "Education",
     icon: "lucide:graduation-cap",
+  },
+  {
+    id: "projects",
+    href: "/#projects",
+    mobileLabel: "Proj",
+    desktopLabel: "Projects",
+    icon: "lucide:folder-open",
   },
   {
     id: "achievements",

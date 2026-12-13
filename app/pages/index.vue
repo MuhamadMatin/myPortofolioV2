@@ -1,14 +1,14 @@
 <script setup lang="ts">
-const { setPageMeta } = useMeta()
+const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: 'Muhamad Matin — Laravel & Full-Stack Web Developer',
+  title: "Muhamad Matin — Laravel & Full-Stack Web Developer",
   description:
-    'Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer in Surabaya. See my work experience, Laravel and Nuxt projects, education, and certificates.',
-  ogTitle: 'Muhamad Matin — Laravel & Full-Stack Web Developer',
+    "Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer in Surabaya. See my work experience, Laravel and Nuxt projects, education, and certificates.",
+  ogTitle: "Muhamad Matin — Laravel & Full-Stack Web Developer",
   ogDescription:
-    'Laravel & Full-Stack Web Developer in Surabaya building practical web apps for businesses and teams with Laravel, Vue.js, Nuxt, and MySQL.'
-})
+    "Laravel & Full-Stack Web Developer in Surabaya building practical web apps for businesses and teams with Laravel, Vue.js, Nuxt, and MySQL.",
+});
 </script>
 
 <template>
@@ -28,8 +28,8 @@ setPageMeta({
       </section>
 
       <Experiences />
-      <Projects />
       <Educations />
+      <Projects />
       <Achievements />
       <Touch />
       <Footer />
