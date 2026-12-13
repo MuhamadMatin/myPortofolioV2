@@ -24,7 +24,7 @@ const scrollToTop = () => {
       type="button"
       :title="`Switch theme to ${nextThemeLabel}`"
       :aria-label="`Current theme: ${themeLabel}. Switch to ${nextThemeLabel}`"
-      class="lg:hidden absolute top-2 right-3 md:top-3 md:right-4 inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded font-mono text-xs tracking-wide text-theme-secondary hover:text-theme-accent-nav hover:bg-theme-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+      class="lg:hidden absolute top-2 right-3 md:top-3 md:right-4 inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded font-mono text-xs tracking-wide text-theme-secondary hover:cursor-pointer hover:text-theme-accent-nav hover:bg-theme-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
       @click="toggleTheme"
     >
       <Icon :name="themeIcon" class="w-4 h-4" aria-hidden="true" />

@@ -68,7 +68,7 @@ onUnmounted(() => {
         :key="item.id"
         :to="item.href"
         :aria-current="currentSection === item.id ? 'page' : undefined"
-        class="relative flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 mx-0.5 rounded lg:mx-0 lg:min-w-0 lg:flex-row lg:justify-start lg:pl-4 lg:pr-3 lg:py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+        class="relative flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 mx-0.5 rounded lg:mx-0 lg:min-w-0 lg:flex-row lg:justify-start lg:pl-4 lg:pr-3 lg:py-2 hover:cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
         :class="
           currentSection === item.id
             ? 'text-theme-accent-nav'
@@ -102,7 +102,7 @@ onUnmounted(() => {
         type="button"
         :title="`Switch theme to ${nextThemeLabel}`"
         :aria-label="`Current theme: ${themeLabel}. Switch to ${nextThemeLabel}`"
-        class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded text-theme-secondary hover:text-theme-accent-nav hover:bg-theme-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+        class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded text-theme-secondary hover:cursor-pointer hover:text-theme-accent-nav hover:bg-theme-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
         @click="toggleTheme"
       >
         <Icon :name="themeIcon" class="w-4 h-4" aria-hidden="true" />

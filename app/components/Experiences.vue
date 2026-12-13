@@ -52,7 +52,7 @@ import { experiences } from "~/data/portfolio";
             <li
               v-for="tech in item.stack"
               :key="tech.name"
-              class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
+              class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:cursor-pointer hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
             >
               <Icon
                 :name="tech.icon"

@@ -46,7 +46,7 @@ const scrollTrack = (offset: number) => {
           <button
             type="button"
             aria-label="Scroll achievements left"
-            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:cursor-pointer hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             @click="scrollTrack(-400)"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
@@ -54,7 +54,7 @@ const scrollTrack = (offset: number) => {
           <button
             type="button"
             aria-label="Scroll achievements right"
-            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:cursor-pointer hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             @click="scrollTrack(400)"
           >
             <Icon name="lucide:arrow-right" class="w-4 h-4" aria-hidden="true" />

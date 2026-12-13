@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { projects } from '~/data/portfolio'
+import { projects } from "~/data/portfolio";
 
-const featuredProjects = computed(() => projects.slice(0, 5))
-const trackRef = ref<HTMLElement | null>(null)
+const featuredProjects = computed(() => projects.slice(0, 5));
+const trackRef = ref<HTMLElement | null>(null);
 
 const scrollTrack = (offset: number) => {
-  if (!trackRef.value) return
-  trackRef.value.scrollBy({ left: offset, behavior: 'smooth' })
-}
+  if (!trackRef.value) return;
+  trackRef.value.scrollBy({ left: offset, behavior: "smooth" });
+};
 </script>
 
 <template>
@@ -46,7 +46,7 @@ const scrollTrack = (offset: number) => {
           <button
             type="button"
             aria-label="Scroll projects left"
-            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:cursor-pointer hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             @click="scrollTrack(-400)"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
@@ -54,10 +54,14 @@ const scrollTrack = (offset: number) => {
           <button
             type="button"
             aria-label="Scroll projects right"
-            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+            class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:cursor-pointer hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             @click="scrollTrack(400)"
           >
-            <Icon name="lucide:arrow-right" class="w-4 h-4" aria-hidden="true" />
+            <Icon
+              name="lucide:arrow-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
@@ -91,16 +95,20 @@ const scrollTrack = (offset: number) => {
             />
           </NuxtLink>
 
-          <div class="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
+          <div
+            class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
+          >
             <span class="tracking-wide text-theme-accent">
-              {{ project.metricValue ?? project.category }}
+              {{ project.category }}
             </span>
             <span class="text-theme-muted">
               {{ project.status }}
             </span>
           </div>
 
-          <h3 class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2">
+          <h3
+            class="text-base md:text-lg font-normal leading-snug tracking-tight mb-2"
+          >
             <NuxtLink
               :to="`/projects/${project.slug}`"
               class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
@@ -115,7 +123,9 @@ const scrollTrack = (offset: number) => {
             </NuxtLink>
           </h3>
 
-          <p class="text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5 line-clamp-3">
+          <p
+            class="text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5 line-clamp-3"
+          >
             {{ project.summary }}
           </p>
         </div>
@@ -125,7 +135,7 @@ const scrollTrack = (offset: number) => {
             <li
               v-for="tech in project.stack"
               :key="tech.name"
-              class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
+              class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:cursor-pointer hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
             >
               <Icon
                 :name="tech.icon"
@@ -171,10 +181,14 @@ const scrollTrack = (offset: number) => {
         to="/projects"
         class="group w-2/3 md:w-2/5 lg:w-64 shrink-0 snap-start border border-dashed border-theme-border-strong hover:border-theme-accent bg-theme-surface hover:bg-theme-hover p-6 flex flex-col items-center justify-center text-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
       >
-        <span class="font-mono text-xs tracking-widest uppercase text-theme-muted">
+        <span
+          class="font-mono text-xs tracking-widest uppercase text-theme-muted"
+        >
           ARCHIVE
         </span>
-        <span class="text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200">
+        <span
+          class="text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200"
+        >
           View all projects ›
         </span>
       </NuxtLink>
