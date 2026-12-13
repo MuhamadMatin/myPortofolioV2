@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { siteProfile, socialLinks } from '~/data/portfolio'
+import { siteProfile, socialLinks } from "~/data/portfolio";
 </script>
 
 <template>
@@ -31,10 +31,14 @@ import { siteProfile, socialLinks } from '~/data/portfolio'
           external
           :target="link.external ? '_blank' : undefined"
           :rel="link.external ? 'noopener noreferrer' : undefined"
-          class="inline-flex items-center gap-1 min-h-11 px-1 font-mono text-xs tracking-wide text-theme-secondary hover:text-theme-accent underline underline-offset-4 decoration-theme-border hover:decoration-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+          class="group inline-flex items-center gap-1 min-h-11 px-1 font-mono text-xs tracking-wide text-theme-secondary hover:text-theme-accent underline underline-offset-4 decoration-theme-border hover:decoration-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
         >
           <span>{{ link.label }}</span>
-          <span aria-hidden="true">↗</span>
+          <Icon
+            name="lucide:arrow-up-right"
+            class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </NuxtLink>
       </div>
     </div>

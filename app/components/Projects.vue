@@ -29,10 +29,14 @@ const scrollTrack = (offset: number) => {
       <div class="flex items-center gap-3 shrink-0">
         <NuxtLink
           to="/projects"
-          class="inline-flex items-center gap-1 min-h-11 px-1 font-mono text-xs tracking-wide text-theme-muted hover:text-theme-accent underline underline-offset-4 decoration-theme-border hover:decoration-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+          class="group inline-flex items-center gap-1 min-h-11 px-1 font-mono text-xs tracking-wide text-theme-muted hover:text-theme-accent underline underline-offset-4 decoration-theme-border hover:decoration-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
         >
           <span>All</span>
-          <span aria-hidden="true">›</span>
+          <Icon
+            name="lucide:chevron-right"
+            class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </NuxtLink>
 
         <span
@@ -114,12 +118,11 @@ const scrollTrack = (offset: number) => {
               class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             >
               <span>{{ project.title }}</span>
-              <span
+              <Icon
+                name="lucide:chevron-right"
+                class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5"
                 aria-hidden="true"
-                class="inline-block group-hover/link:translate-x-0.5 transition-transform duration-200"
-              >
-                ›
-              </span>
+              />
             </NuxtLink>
           </h3>
 
@@ -157,10 +160,14 @@ const scrollTrack = (offset: number) => {
               external
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+              class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             >
               <span>Demo</span>
-              <span aria-hidden="true">↗</span>
+              <Icon
+                name="lucide:arrow-up-right"
+                class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </NuxtLink>
             <NuxtLink
               v-if="project.repoUrl"
@@ -168,10 +175,14 @@ const scrollTrack = (offset: number) => {
               external
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+              class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             >
               <span>Code</span>
-              <span aria-hidden="true">↗</span>
+              <Icon
+                name="lucide:arrow-up-right"
+                class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </NuxtLink>
           </div>
         </div>
@@ -187,9 +198,14 @@ const scrollTrack = (offset: number) => {
           ARCHIVE
         </span>
         <span
-          class="text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200"
+          class="inline-flex items-center gap-1 text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200"
         >
-          View all projects ›
+          <span>View all projects</span>
+          <Icon
+            name="lucide:chevron-right"
+            class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </span>
       </NuxtLink>
     </div>

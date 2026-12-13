@@ -20,9 +20,13 @@ setPageMeta({
       <div class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24">
         <NuxtLink
           to="/"
-          class="inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
+          class="group inline-flex items-center gap-2 min-h-11 font-mono text-xs tracking-wide text-theme-muted hover:cursor-pointer hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200 mb-6"
         >
-          <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
+          <Icon
+            name="lucide:arrow-left"
+            class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
           <span>Back to home</span>
         </NuxtLink>
 
@@ -82,12 +86,11 @@ setPageMeta({
                   class="group/link inline-flex items-center gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
                   <span>{{ project.title }}</span>
-                  <span
+                  <Icon
+                    name="lucide:chevron-right"
+                    class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5"
                     aria-hidden="true"
-                    class="inline-block group-hover/link:translate-x-0.5 transition-transform duration-200"
-                  >
-                    ›
-                  </span>
+                  />
                 </NuxtLink>
               </h2>
 
@@ -128,10 +131,14 @@ setPageMeta({
                   external
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+                  class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
                   <span>Demo</span>
-                  <span aria-hidden="true">↗</span>
+                  <Icon
+                    name="lucide:arrow-up-right"
+                    class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </NuxtLink>
                 <NuxtLink
                   v-if="project.repoUrl"
@@ -139,10 +146,14 @@ setPageMeta({
                   external
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+                  class="group inline-flex items-center gap-1 min-h-9 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
                 >
                   <span>Code</span>
-                  <span aria-hidden="true">↗</span>
+                  <Icon
+                    name="lucide:arrow-up-right"
+                    class="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </NuxtLink>
               </div>
             </div>
