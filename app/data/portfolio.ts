@@ -31,8 +31,6 @@ export interface ProjectItem {
   title: string;
   status: string;
   category: string;
-  metricLabel?: string;
-  metricValue?: string;
   summary: string;
   image: string;
   stack: TechItem[];
@@ -324,10 +322,8 @@ export const projects: ProjectItem[] = [
     title: "NuxtSaAS",
     status: "Finished",
     category: "AI SAAS BOILERPLATE",
-    metricLabel: "NUXT 4 · EDGE",
-    metricValue: "AI + Billing Ready",
     summary:
-      "A production-ready SaaS boilerplate built with Nuxt 4, designed to accelerate the launch of AI-powered products. It ships with Google Gemini-powered AI tools, Cloudinary image processing, Polar payment & subscription management, Better Auth (OAuth + email), and an edge-ready Turso (LibSQL) database via Prisma all wired with a freemium usage-limit system out of the box.",
+      "An AI and billing-ready Nuxt 4 SaaS boilerplate featuring Google Gemini tools, Polar subscriptions with freemium usage limits, Cloudinary processing, Better Auth, and an edge-ready Turso database via Prisma.",
     image: "/images/projects/nuxt-saas.webp",
     stack: [
       techCatalog.nuxt,
@@ -346,10 +342,8 @@ export const projects: ProjectItem[] = [
     title: "Diservisin",
     status: "Finished",
     category: "OPERATIONS & INVENTORY",
-    metricLabel: "SCALE IMPACT",
-    metricValue: "3 → 17+ Cabang",
     summary:
-      "A collaborative inventory management system built to digitize service-record workflows for mobile phone repair counters. It replaces manual paper-based logging with a structured web platform, currently serving 3 counters with a roadmap to scale across 17+ branches.",
+      "A web-based inventory and service-record system replacing paper logs for mobile repair counters—actively serving 3 counters with a roadmap to scale across 17+ branches.",
     image: "/images/projects/diservisin.webp",
     stack: [
       techCatalog.laravel,
@@ -365,10 +359,8 @@ export const projects: ProjectItem[] = [
     title: "Cal-Count",
     status: "Finished",
     category: "INTERACTIVE MATH",
-    metricLabel: "REAL-TIME GRAPH",
-    metricValue: "∫ f(x) dx",
     summary:
-      "An interactive calculus visualization tool that transforms static presentation slides into a live, responsive web experience. Students can explore variables and functions through real-time graphs making complex calculus concepts more accessible and engaging for coursework.",
+      "An interactive web tool that turns static calculus slides into live, real-time function graphs so students can explore variables and calculus concepts interactively.",
     image: "/images/projects/calculus.webp",
     stack: [techCatalog.html, techCatalog.javascript, techCatalog.tailwind],
     demoUrl: "https://muhamadmatin.github.io/calculus",
@@ -379,10 +371,8 @@ export const projects: ProjectItem[] = [
     title: "Recipe Science",
     status: "Finished",
     category: "DIGITAL READING",
-    metricLabel: "READING HABIT",
-    metricValue: "Livewire Platform",
     summary:
-      "A Laravel-based digital book platform built to rekindle reading habits. It features a curated book catalog powered by Livewire for seamless interactions, a MySQL database, and a clean TailwindCSS interface designed to lower the barrier to reading and grow an engaged reader community.",
+      "A Laravel and Livewire digital book platform designed to rekindle reading habits through a curated catalog, seamless reactive interactions, and a clean TailwindCSS reading interface.",
     image: "/images/projects/science.webp",
     stack: [
       techCatalog.laravel,
