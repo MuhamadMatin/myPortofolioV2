@@ -19,7 +19,6 @@ export interface SocialLink {
 }
 
 export interface ExperienceItem {
-  index: string;
   period: string;
   role: string;
   company: string;
@@ -42,7 +41,6 @@ export interface ProjectItem {
 }
 
 export interface EducationItem {
-  index: string;
   period: string;
   institution: string;
   degree: string;
@@ -63,13 +61,6 @@ export interface AchievementItem {
   period: string;
   image: string;
   credentialUrl?: string;
-}
-
-export interface AdditionalHighlight {
-  index: string;
-  label: string;
-  title: string;
-  description: string;
 }
 
 const techCatalog = {
@@ -219,28 +210,28 @@ export const navItems: NavItem[] = [
     id: "experience",
     href: "/#experience",
     mobileLabel: "Exp",
-    desktopLabel: "01 Experience",
+    desktopLabel: "Experience",
     icon: "lucide:briefcase",
   },
   {
     id: "projects",
     href: "/#projects",
     mobileLabel: "Proj",
-    desktopLabel: "02 Projects",
+    desktopLabel: "Projects",
     icon: "lucide:folder-open",
   },
   {
     id: "education",
     href: "/#education",
     mobileLabel: "Edu",
-    desktopLabel: "03 Education",
+    desktopLabel: "Education",
     icon: "lucide:graduation-cap",
   },
   {
     id: "achievements",
     href: "/#achievements",
     mobileLabel: "Cert",
-    desktopLabel: "04 Achievements",
+    desktopLabel: "Achievements",
     icon: "lucide:award",
   },
 ];
@@ -265,7 +256,6 @@ export const socialLinks: SocialLink[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    index: "01",
     period: "Jan 2026 – Now",
     role: "Part-time Web Programmer",
     company: "PT Digital Solusi Master",
@@ -281,7 +271,6 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    index: "02",
     period: "Nov 2024 – Apr 2025",
     role: "Internship Web Developer",
     company: "PT Digital Solusi Master",
@@ -297,7 +286,6 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    index: "03",
     period: "Jul 2024 – Nov 2024",
     role: "Full Stack Developer",
     company: "Samagaha Creative Digital",
@@ -312,7 +300,6 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    index: "04",
     period: "Jan 2023 – Apr 2023",
     role: "Internship Front-End Developer",
     company: "PT Redbuzz Mediatama",
@@ -538,7 +525,6 @@ export const projects: ProjectItem[] = [
 
 export const educations: EducationItem[] = [
   {
-    index: "01",
     period: "Sep 2025 – Now",
     institution: "Telkom University Surabaya",
     degree: "Undergraduate student at TUS",
@@ -548,7 +534,6 @@ export const educations: EducationItem[] = [
     stack: [techCatalog.go],
   },
   {
-    index: "02",
     period: "Jun 2021 – Jun 2024",
     institution: "SMK 17 Agustus 1945 Surabaya",
     degree: "Graduate student at SMKTAG",
