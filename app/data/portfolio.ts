@@ -199,7 +199,7 @@ export const siteSeoImages: SeoImageItem[] = [
     type: "image/jpeg",
     width: 1376,
     height: 768,
-    alt: "Call me Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
+    alt: "Muhamad Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
   },
   {
     url: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
@@ -207,7 +207,7 @@ export const siteSeoImages: SeoImageItem[] = [
     type: "image/jpeg",
     width: 1024,
     height: 1024,
-    alt: "Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
+    alt: "Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
   },
   {
     url: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
@@ -215,7 +215,7 @@ export const siteSeoImages: SeoImageItem[] = [
     type: "image/jpeg",
     width: 768,
     height: 1376,
-    alt: "Call me Matin — Fullstack Web Developer Portfolio (muhamadmatin.my.id)",
+    alt: "Muhamad Matin — Laravel & Full-Stack Web Developer portfolio",
   },
 ];
 
@@ -227,8 +227,8 @@ export const siteProfile = {
   headlinePrimary: "Hi all👋",
   headlineMuted: "Call me Matin",
   aboutParagraphs: [
-    "Undergraduate informatics student at Telkom University Surabaya with a strong passion for learning and building meaningful websites. Over the past year, I've worked as both a Front-End and Back-End developer, which has helped me become confident in using technologies like Laravel, Livewire, VueJS, Nuxt, Tailwind CSS, and MySQL.",
-    "My journey as a Full-Stack web developer has taught me that the best results often come from trial and error, curiosity, and a genuine drive to solve problems. I always prioritize user experience in everything I build. Whether I'm collaborating with a team or working independently, I aim to create work that's not just functional, but also meaningful and impactful for clients and users.",
+    "An Informatics student at Telkom University Surabaya and a Laravel & full-stack web developer. Over the past year, I have worked on both front-end and back-end systems with Laravel, Livewire, Vue.js, Nuxt, Tailwind CSS, and MySQL.",
+    "Most of what I know comes from debugging real systems, learning from mistakes, and talking through business problems with teams and users. Keeping interfaces clear for the people who use them every day matters to me, whether on a solo build or alongside other engineers.",
   ],
   ctaLabel: "Let's connect with me 🤝",
   email: "hello@muhamadmatin.my.id",
@@ -237,7 +237,7 @@ export const siteProfile = {
   ogImageSquare: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
   ogImageMobile: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
   ogImageAlt:
-    "Call me Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
+    "Muhamad Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
   chipVideoPath: "/video/chip.webm",
   chipGifFallbackPath: "/video/chip-unscreen.gif",
 };
@@ -304,7 +304,7 @@ export const experiences: ExperienceItem[] = [
     role: "Part-time Web Programmer",
     company: "PT Digital Solusi Master",
     summary:
-      "Continuing contributions as a part-time web programmer at PT Digital Solusi Master, building and maintaining internal web systems with Laravel and jQuery. Responsible for feature development, bug fixes, and database management, ensuring stable and performant delivery of ongoing client projects.",
+      "After wrapping up my internship here, I stayed on part-time to maintain internal Laravel and jQuery systems. Most weeks go into shipping new features, tracking down production bugs, and keeping MySQL databases healthy for active clients.",
     stack: [
       techCatalog.laravel,
       techCatalog.jquery,
@@ -319,7 +319,7 @@ export const experiences: ExperienceItem[] = [
     role: "Internship Web Developer",
     company: "PT Digital Solusi Master",
     summary:
-      "Developed and maintained web-based systems using Laravel, jQuery, and Bootstrap as part of a collaborative engineering team. Contributed to feature implementation, database design with MySQL, and code reviews via GitLab, gaining hands-on experience in professional software delivery workflows within an enterprise IT environment.",
+      "Alongside the engineering team, I built internal web apps with Laravel, jQuery, and Bootstrap. My tasks ranged from writing new features and designing MySQL schemas to addressing feedback in GitLab code reviews before each release.",
     stack: [
       techCatalog.laravel,
       techCatalog.jquery,
@@ -334,7 +334,7 @@ export const experiences: ExperienceItem[] = [
     role: "Full Stack Developer",
     company: "Samagaha Creative Digital",
     summary:
-      "Built and delivered full-stack web solutions using Laravel and TailwindCSS, adhering to established coding standards and documentation practices. Conducted end-to-end testing to verify functionality and performance, while applying UI/UX principles to produce clean, user-centered interfaces that met client requirements.",
+      "Built client web applications with Laravel and Tailwind CSS under the team's coding and documentation standards. Before handoff, every feature went through end-to-end testing and UI checks against what the client asked for.",
     stack: [
       techCatalog.laravel,
       techCatalog.tailwind,
@@ -348,7 +348,7 @@ export const experiences: ExperienceItem[] = [
     role: "Internship Front-End Developer",
     company: "PT Redbuzz Mediatama",
     summary:
-      "Built responsive front-end interfaces using Vue.js, Nuxt.js, jQuery, and Bootstrap as part of a production development team. Handled DOM manipulation, event-driven interactions, and cross-device layout implementation. Applied UI/UX best practices to ensure consistent, intuitive, and visually coherent user experiences across delivered projects.",
+      "My first production team role, working on responsive pages with Vue.js, Nuxt.js, jQuery, and Bootstrap. The work focused on DOM behavior, event handling, and making sure layouts held up on both desktop and mobile screens.",
     stack: [
       techCatalog.html,
       techCatalog.css,
@@ -369,7 +369,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "AI SAAS BOILERPLATE",
     summary:
-      "An AI and billing-ready Nuxt 4 SaaS boilerplate featuring Google Gemini tools, Polar subscriptions with freemium usage limits, Cloudinary processing, Better Auth, and an edge-ready Turso database via Prisma.",
+      "A Nuxt 4 starter template for launching AI SaaS products without rebuilding the core plumbing. It includes Google Gemini tools, Polar subscriptions with freemium usage limits, Better Auth, Cloudinary image uploads, and a Turso database with Prisma.",
     image: "/images/projects/nuxt-saas.webp",
     stack: [
       techCatalog.nuxt,
@@ -389,7 +389,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "OPERATIONS & INVENTORY",
     summary:
-      "A web-based inventory and service-record system replacing paper logs for mobile repair counters—actively serving 3 counters with a roadmap to scale across 17+ branches.",
+      "Mobile phone repair counters used to track service jobs on paper. Diservisin moves inventory and repair records online, currently supporting 3 counters with plans to expand to 17+ branches.",
     image: "/images/projects/diservisin.webp",
     stack: [
       techCatalog.laravel,
@@ -406,7 +406,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "INTERACTIVE MATH",
     summary:
-      "An interactive web tool that turns static calculus slides into live, real-time function graphs so students can explore variables and calculus concepts interactively.",
+      "Turns static calculus presentation slides into live graphs in the browser. Students can change variables on the fly and watch functions respond in real time during coursework.",
     image: "/images/projects/calculus.webp",
     stack: [techCatalog.html, techCatalog.javascript, techCatalog.tailwind],
     demoUrl: "https://muhamadmatin.github.io/calculus",
@@ -418,7 +418,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "DIGITAL READING",
     summary:
-      "A Laravel and Livewire digital book platform designed to rekindle reading habits through a curated catalog, seamless reactive interactions, and a clean TailwindCSS reading interface.",
+      "A digital book catalog built with Laravel, Livewire, and MySQL to make browsing and reading simpler online. Livewire keeps search and page updates quick without full page reloads.",
     image: "/images/projects/science.webp",
     stack: [
       techCatalog.laravel,
@@ -433,9 +433,9 @@ export const projects: ProjectItem[] = [
     slug: "online-exam-laravel-11",
     title: "Online Exam Laravel 11",
     status: "Finished",
-    category: "EDTECH · CBT",
+    category: "EDUTECH CBT",
     summary:
-      "A full-featured online examination platform built with Laravel 11 as part of the Build With Angga (BWA) curriculum. It supports question management, timed assessments, and result tracking backed by a MySQL database and styled with TailwindCSS.",
+      "Built with Laravel 11 and MySQL during the Build With Angga (BWA) curriculum. Admins manage question banks while students take timed exams and check their scores right away.",
     image: "/images/projects/exam.webp",
     stack: [
       techCatalog.laravel,
@@ -449,9 +449,9 @@ export const projects: ProjectItem[] = [
     slug: "online-courses-laravel-11",
     title: "Online Courses Laravel 11",
     status: "Finished",
-    category: "EDTECH · LMS",
+    category: "EDUTECH LMS",
     summary:
-      "A comprehensive online learning platform built with Laravel 11 as part of the Build With Angga (BWA) curriculum. It covers course management, lesson progression, and student enrollment structured with a MySQL database and a responsive TailwindCSS interface.",
+      "Course creation, student enrollment, and step-by-step lesson progress in one Laravel 11 app. Built with MySQL as part of the Build With Angga (BWA) curriculum.",
     image: "/images/projects/course.webp",
     stack: [
       techCatalog.laravel,
@@ -467,7 +467,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "WEB APPLICATION",
     summary:
-      "A rebuilt image search experience powered by the Pexels API, leveraging Nuxt modules including Nuxt Image, Nuxt Google Font, and Nuxt Security. It delivers a faster, more polished browsing experience with lazy-loaded high-quality photos and a modern UI.",
+      "Rebuilt my earlier photo search tool in Nuxt with the Pexels API. Nuxt Image, Google Fonts, and Nuxt Security keep high-resolution photos lazy-loaded without slowing the page.",
     image: "/images/projects/image-remake.webp",
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://imagenuxt.netlify.app",
@@ -479,7 +479,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "CONTENT PLATFORM",
     summary:
-      "A personal blog built with Nuxt Content, enabling markdown-driven posts with full-text search, category filtering, and a clean reading layout. It showcases content authoring with .md, .yml, and .json formats within the Nuxt.js ecosystem.",
+      "Markdown blogging built on Nuxt Content to practice structuring posts with .md, .yml, and .json files. Readers can filter by category or search across full article text.",
     image: "/images/projects/blog.webp",
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://blogwithnuxt.netlify.app",
@@ -491,7 +491,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "DASHBOARD",
     summary:
-      "A lightweight weather dashboard built with Nuxt, providing real-time weather data by city. It fetches live forecasts from a weather API and displays temperature, conditions, and location details in a clean, responsive interface.",
+      "A small Nuxt dashboard that pulls current weather forecasts by city from a live weather API. Enter a city name to see temperature, sky conditions, and location details.",
     image: "/images/projects/weather.webp",
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://weathernwithuxt.netlify.app",
@@ -503,7 +503,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "INTERACTIVE WEB",
     summary:
-      "An interactive typing speed game built with vanilla HTML, CSS, and JavaScript. It challenges users to type randomly generated words as fast and accurately as possible, tracking WPM and accuracy in real time to sharpen keyboard skills.",
+      "Tests typing speed straight in the browser with plain HTML, CSS, and JavaScript. Random words feed onto the screen while WPM and accuracy update as you type.",
     image: "/images/projects/typing.webp",
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/TypingText",
@@ -515,7 +515,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "MEDIA DISCOVERY",
     summary:
-      "A photo discovery app that integrates the Unsplash API to fetch and display a wide variety of high-quality images. Users can search by keyword and browse curated collections, all served through a minimal, focused interface built with HTML, CSS, and JavaScript.",
+      "Connects to the Unsplash API using plain HTML, CSS, and JavaScript. Type a keyword to pull matching photos or browse collections in a simple grid.",
     image: "/images/projects/image.webp",
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/ImageSearch",
@@ -527,7 +527,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "CREATIVE UTILITY",
     summary:
-      "A color palette generator that creates harmonious color schemes on demand. Users can generate, preview, and copy hex color values instantly built as a lightweight creative utility with HTML, CSS, and JavaScript.",
+      "Generates random color palettes in the browser using HTML, CSS, and JavaScript. You can preview combinations and copy hex codes with one click.",
     image: "/images/projects/color.webp",
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/colorGenerate",
@@ -539,7 +539,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "DEVELOPER TOOL",
     summary:
-      "A browser-based code editor that provides a live HTML/CSS/JavaScript playground no installation required. It offers an instant preview panel, making it a handy tool for quick prototyping and front-end experimentation.",
+      "A live HTML, CSS, and JavaScript playground that runs straight in the browser with no setup. Changes appear immediately in a side-by-side preview panel.",
     image: "/images/projects/code.webp",
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/CodeEditor",
@@ -551,7 +551,7 @@ export const projects: ProjectItem[] = [
     status: "Finished",
     category: "WEB UTILITY",
     summary:
-      "A QR code generator that converts any text or URL into a scannable QR image using the goqr.me API. Users can enter their input and instantly download the generated code built with plain HTML, CSS, and JavaScript.",
+      "Converts any text or URL into a scannable QR code through the goqr.me API. Built with plain HTML, CSS, and JavaScript, with instant image download.",
     image: "/images/projects/qr.webp",
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/GenerateQR",
@@ -563,19 +563,19 @@ export const educations: EducationItem[] = [
   {
     period: "Sep 2025 – Now",
     institution: "Telkom University Surabaya",
-    degree: "Undergraduate student at TUS",
+    degree: "B.S. Student in",
     vocational: "Informatics",
     summary:
-      "Currently pursuing a Bachelor's degree in Informatics at Telkom University Surabaya, deepening my understanding of computer science fundamentals, software engineering principles, and modern development practices. Actively applying prior industry experience to academic projects while exploring new areas including algorithms, system design, and backend development with Go.",
+      "Currently studying for a bachelor's degree in Informatics and bringing habits from previous internships into campus projects. Outside core classes in algorithms and system design, I spend spare time learning backend development with Go.",
     stack: [techCatalog.go],
   },
   {
     period: "Jun 2021 – Jun 2024",
     institution: "SMK 17 Agustus 1945 Surabaya",
-    degree: "Graduate student at SMKTAG",
+    degree: "Vocational High School,",
     vocational: "Software Engineering",
     summary:
-      "Completed a three-year Software Engineering vocational program with a curriculum focused on building practical skills in application and web development. Gained hands-on experience with PHP, Java, JavaScript, Laravel, and Flutter, applying best practices to build efficient and maintainable projects. Participated in programming seminars and competitions that sharpened problem-solving skills through real-world case studies.",
+      "Three years of vocational training in Software Engineering centered on web and mobile apps. School projects introduced me to PHP, Java, JavaScript, Laravel, and Flutter, alongside local programming seminars and competitions.",
     stack: [
       techCatalog.html,
       techCatalog.css,

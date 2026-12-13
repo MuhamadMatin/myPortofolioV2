@@ -19,7 +19,7 @@ export default defineNuxtConfig({
     url: "https://muhamadmatin.my.id",
     name: "muhamadmatin.my.id",
     description:
-      "Portfolio of Muhamad Matin — Full-Stack Web Developer based in Surabaya, ID. Building fast, resilient, and human-centric web applications.",
+      "Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer. Practical web applications built with Laravel, Vue.js, Nuxt, and MySQL.",
     defaultLocale: "en",
   },
 
