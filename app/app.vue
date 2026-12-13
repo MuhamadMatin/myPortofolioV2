@@ -1,19 +1,19 @@
 <script setup lang="ts">
-const { initTheme } = useTheme()
-const { initSiteMeta } = useMeta()
+const { initTheme } = useTheme();
+const { initSiteMeta } = useMeta();
 
-initSiteMeta()
+initSiteMeta();
 
 useHead({
   bodyAttrs: {
     class:
-      'bg-theme-bg text-theme-text font-sans antialiased selection:bg-theme-accent/15 selection:text-theme-accent transition-colors duration-200'
-  }
-})
+      "bg-theme-bg text-theme-text font-sans antialiased selection:bg-theme-accent/15 selection:text-theme-accent transition-colors duration-200",
+  },
+});
 
 onMounted(() => {
-  initTheme()
-})
+  initTheme();
+});
 </script>
 
 <template>
