@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { achievements } from '~/data/portfolio'
+import { achievements } from "~/data/portfolio";
 
-const featuredAchievements = computed(() => achievements.slice(0, 5))
-const trackRef = ref<HTMLElement | null>(null)
+const featuredAchievements = computed(() => achievements.slice(0, 5));
+const trackRef = ref<HTMLElement | null>(null);
 
 const scrollTrack = (offset: number) => {
-  if (!trackRef.value) return
-  trackRef.value.scrollBy({ left: offset, behavior: 'smooth' })
-}
+  if (!trackRef.value) return;
+  trackRef.value.scrollBy({ left: offset, behavior: "smooth" });
+};
 </script>
 
 <template>
@@ -57,7 +57,11 @@ const scrollTrack = (offset: number) => {
             class="inline-flex items-center justify-center w-11 h-11 rounded border border-theme-border text-theme-secondary hover:cursor-pointer hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
             @click="scrollTrack(400)"
           >
-            <Icon name="lucide:arrow-right" class="w-4 h-4" aria-hidden="true" />
+            <Icon
+              name="lucide:arrow-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
@@ -91,8 +95,12 @@ const scrollTrack = (offset: number) => {
             />
           </NuxtLink>
 
-          <div class="flex items-center justify-between gap-2 mb-2 font-mono text-xs">
-            <span :class="item.position ? 'text-theme-accent' : 'text-theme-muted'">
+          <div
+            class="flex items-center justify-between gap-2 mb-2 font-mono text-xs"
+          >
+            <span
+              :class="item.position ? 'text-theme-accent' : 'text-theme-muted'"
+            >
               {{ item.position ?? item.badge }}
             </span>
             <span class="truncate text-theme-muted">
@@ -100,7 +108,9 @@ const scrollTrack = (offset: number) => {
             </span>
           </div>
 
-          <h3 class="text-base md:text-lg font-normal leading-snug tracking-tight mb-3">
+          <h3
+            class="text-base md:text-lg font-normal leading-snug tracking-tight mb-3"
+          >
             <NuxtLink
               :to="`/achievements/${item.slug}`"
               class="group/link inline-flex items-baseline gap-1.5 text-theme-text underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
@@ -126,7 +136,7 @@ const scrollTrack = (offset: number) => {
         <div
           class="pt-4 border-t border-theme-border flex items-center justify-between gap-3 font-mono text-xs leading-snug tracking-wide text-theme-muted"
         >
-          <span class="truncate">{{ item.organizer }} · {{ item.period }}</span>
+          <span class="truncate">{{ item.organizer }} {{ item.period }}</span>
           <NuxtLink
             v-if="item.credentialUrl"
             :to="item.credentialUrl"
@@ -145,10 +155,14 @@ const scrollTrack = (offset: number) => {
         to="/achievements"
         class="group w-2/3 md:w-2/5 lg:w-64 shrink-0 snap-start border border-dashed border-theme-border-strong hover:border-theme-accent bg-theme-surface hover:bg-theme-hover p-6 flex flex-col items-center justify-center text-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
       >
-        <span class="font-mono text-xs tracking-widest uppercase text-theme-muted">
+        <span
+          class="font-mono text-xs tracking-widest uppercase text-theme-muted"
+        >
           ARCHIVE
         </span>
-        <span class="text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200">
+        <span
+          class="text-base md:text-lg font-normal text-theme-text group-hover:text-theme-accent transition-colors duration-200"
+        >
           View all achievements ›
         </span>
       </NuxtLink>

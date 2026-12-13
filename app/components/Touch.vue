@@ -13,14 +13,15 @@ import { siteProfile, socialLinks } from '~/data/portfolio'
         id="contact-heading"
         class="text-2xl md:text-3xl font-normal leading-tight tracking-tight text-balance text-theme-text mb-4"
       >
-        Have a project or role in mind?
+        Looking for a web developer?
         <span class="text-theme-muted">
-          Let's build something clear and dependable together.
+          Let's talk about your team or project.
         </span>
       </h2>
       <p class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-8">
-        Whether you are hiring for a full-stack team, refining a web product, or
-        just want to talk about clean engineering and UX, my inbox is open.
+        Open to full-time, part-time, and internship roles, as well as web
+        projects where I can help. Drop an email anytime and I will get back to
+        you soon.
       </p>
 
       <div class="flex flex-wrap items-center gap-4 md:gap-6">

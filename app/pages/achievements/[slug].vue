@@ -1,28 +1,29 @@
 <script setup lang="ts">
-import { achievements, type AchievementItem } from '~/data/portfolio'
+import { achievements, type AchievementItem } from "~/data/portfolio";
 
-const route = useRoute()
-const slug = computed<string>(() => String(route.params.slug ?? ''))
+const route = useRoute();
+const slug = computed<string>(() => String(route.params.slug ?? ""));
 
 const achievement = computed<AchievementItem | undefined>(() =>
-  achievements.find((item) => item.slug === slug.value)
-)
+  achievements.find((item) => item.slug === slug.value),
+);
 
 if (!achievement.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Achievement not found'
-  })
+    statusMessage: "Achievement not found",
+  });
 }
 
-const { setPageMeta } = useMeta()
+const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: () => `${achievement.value?.title ?? 'Achievement'} — muhamadmatin.my.id`,
+  title: () =>
+    `${achievement.value?.title ?? "Achievement"} — muhamadmatin.my.id`,
   description: () =>
-    `${achievement.value?.title ?? ''} · ${achievement.value?.organizer ?? ''} (${achievement.value?.period ?? ''})`,
-  image: () => achievement.value?.image
-})
+    `${achievement.value?.title ?? ""} ${achievement.value?.organizer ?? ""} (${achievement.value?.period ?? ""})`,
+  image: () => achievement.value?.image,
+});
 </script>
 
 <template>
@@ -75,9 +76,7 @@ setPageMeta({
           class="border-t border-theme-border divide-y divide-theme-border font-mono text-xs"
         >
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="uppercase tracking-widest text-theme-muted">
-              Issuer
-            </dt>
+            <dt class="uppercase tracking-widest text-theme-muted">Issuer</dt>
             <dd class="sm:col-span-2 text-theme-text">
               {{ achievement.organizer }}
             </dd>

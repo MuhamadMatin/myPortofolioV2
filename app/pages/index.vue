@@ -2,12 +2,12 @@
 const { setPageMeta } = useMeta()
 
 setPageMeta({
-  title: 'muhamadmatin — Full-Stack Web Developer',
+  title: 'Muhamad Matin — Laravel & Full-Stack Web Developer',
   description:
-    'Personal portfolio of Muhamad Matin — Full-Stack Web Developer in Surabaya, ID. Building fast, resilient, and human-centric web applications.',
-  ogTitle: 'muhamadmatin — Full-Stack Web Developer',
+    'Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer in Surabaya. See my work experience, Laravel and Nuxt projects, education, and certificates.',
+  ogTitle: 'Muhamad Matin — Laravel & Full-Stack Web Developer',
   ogDescription:
-    'Building meaningful, user-centric web applications—one piece of code at a time.'
+    'Laravel & Full-Stack Web Developer in Surabaya building practical web apps for businesses and teams with Laravel, Vue.js, Nuxt, and MySQL.'
 })
 </script>
 

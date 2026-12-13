@@ -20,9 +20,9 @@ const filteredAchievements = computed(() => {
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: "Achievements & Certifications — muhamadmatin.my.id",
+  title: "Achievements & Certifications — Muhamad Matin",
   description:
-    "All 27 awards, microgrants, and verified engineering certifications earned by Muhamad Matin.",
+    "27 awards, microgrants, and technical certificates earned by Muhamad Matin across web development, databases, cloud, and data.",
 });
 </script>
 
@@ -48,14 +48,14 @@ setPageMeta({
           >
             Achievements &amp; Certifications
             <span class="block text-theme-muted">
-              milestones &amp; credentials.
+              Awards and course certificates.
             </span>
           </h1>
           <p
             class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary"
           >
-            Competition awards, microgrants, and verified technical
-            certifications across web, cloud, and data engineering.
+            Competition awards, microgrants, and technical certificates I have
+            earned across web development, databases, cloud, and data.
           </p>
         </header>
 
@@ -144,7 +144,7 @@ setPageMeta({
               class="pt-4 border-t border-theme-border flex items-center justify-between gap-3 font-mono text-xs leading-snug tracking-wide text-theme-muted"
             >
               <span class="truncate"
-                >{{ item.organizer }} · {{ item.period }}</span
+                >{{ item.organizer }} {{ item.period }}</span
               >
               <NuxtLink
                 v-if="item.credentialUrl"

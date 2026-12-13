@@ -4,9 +4,9 @@ import { projects } from "~/data/portfolio";
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: "Projects — muhamadmatin.my.id",
+  title: "Projects — Muhamad Matin | Laravel & Full-Stack Web Developer",
   description:
-    "All 14 full-stack web engineering projects, SaaS boilerplates, and interactive web applications built by Muhamad Matin.",
+    "14 web projects by Muhamad Matin, including a Nuxt 4 SaaS starter, Laravel business systems, and JavaScript web tools.",
 });
 </script>
 
@@ -32,14 +32,14 @@ setPageMeta({
           >
             Projects
             <span class="block text-theme-muted">
-              All builds and experiments.
+              Selected client work, side projects, and practice apps.
             </span>
           </h1>
           <p
             class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary"
           >
-            Production web applications, SaaS boilerplates, Laravel systems, and
-            interactive JavaScript utilities.
+            Web apps I have built for work, school, and practice, from Laravel
+            business tools to Nuxt starters and small browser utilities.
           </p>
         </header>
 
