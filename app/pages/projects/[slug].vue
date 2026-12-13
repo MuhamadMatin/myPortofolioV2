@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import { projects, type ProjectItem } from "~/data/portfolio";
+import { projects, type ProjectItem } from '~/data/portfolio'
 
-const route = useRoute();
-const slug = computed<string>(() => String(route.params.slug ?? ""));
+const route = useRoute()
+const slug = computed<string>(() => String(route.params.slug ?? ''))
 
 const project = computed<ProjectItem | undefined>(() =>
-  projects.find((item) => item.slug === slug.value),
-);
+  projects.find((item) => item.slug === slug.value)
+)
 
 if (!project.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Project not found",
-  });
+    statusMessage: 'Project not found'
+  })
 }
 
 useSeoMeta({
-  title: () => `${project.value?.title ?? "Project"} — muhamadmatin.my.id`,
-  description: () => project.value?.summary ?? "",
-  ogImage: () => project.value?.image ?? "",
-});
+  title: () => `${project.value?.title ?? 'Project'} — muhamadmatin.my.id`,
+  description: () => project.value?.summary ?? '',
+  ogImage: () => project.value?.image ?? ''
+})
 </script>
 
 <template>
   <div
-    class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x lg:border-neutral-200 dark:lg:border-neutral-800"
+    class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
     <Navbar active-section="projects" />
 
@@ -33,10 +33,10 @@ useSeoMeta({
         v-if="project"
         class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24 max-w-4xl"
       >
-        <div class="mb-8 font-mono text-xs text-neutral-500">
+        <div class="mb-8 font-mono text-xs text-theme-muted">
           <NuxtLink
             to="/projects"
-            class="inline-flex items-center gap-2 min-h-11 hover:text-teal-600 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
             <span>All projects</span>
@@ -45,14 +45,14 @@ useSeoMeta({
 
         <header class="mb-8">
           <h1
-            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-neutral-900 dark:text-neutral-50"
+            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-theme-text"
           >
             {{ project.title }}
           </h1>
         </header>
 
         <div
-          class="aspect-video mb-8 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 overflow-hidden"
+          class="aspect-video mb-8 border border-theme-border bg-theme-elevated overflow-hidden"
         >
           <NuxtImg
             :src="project.image"
@@ -62,23 +62,27 @@ useSeoMeta({
         </div>
 
         <p
-          class="text-sm md:text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400 mb-8"
+          class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-8"
         >
           {{ project.summary }}
         </p>
 
         <dl
-          class="border-t border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-800 font-mono text-xs"
+          class="border-t border-theme-border divide-y divide-theme-border font-mono text-xs"
         >
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="text-neutral-500 uppercase tracking-widest">Category</dt>
-            <dd class="sm:col-span-2 text-neutral-900 dark:text-neutral-50">
+            <dt class="uppercase tracking-widest text-theme-muted">
+              Category
+            </dt>
+            <dd class="sm:col-span-2 text-theme-text">
               {{ project.category }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="text-neutral-500 uppercase tracking-widest">Status</dt>
-            <dd class="sm:col-span-2 text-neutral-900 dark:text-neutral-50">
+            <dt class="uppercase tracking-widest text-theme-muted">
+              Status
+            </dt>
+            <dd class="sm:col-span-2 text-theme-text">
               {{ project.status }}
             </dd>
           </div>
@@ -86,15 +90,15 @@ useSeoMeta({
             v-if="project.metricValue"
             class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2"
           >
-            <dt class="text-neutral-500 uppercase tracking-widest">
-              {{ project.metricLabel ?? "Highlight" }}
+            <dt class="uppercase tracking-widest text-theme-muted">
+              {{ project.metricLabel ?? 'Highlight' }}
             </dt>
-            <dd class="sm:col-span-2 text-teal-600 dark:text-teal-400">
+            <dd class="sm:col-span-2 text-theme-accent">
               {{ project.metricValue }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-start">
-            <dt class="text-neutral-500 uppercase tracking-widest pt-1">
+            <dt class="uppercase tracking-widest pt-1 text-theme-muted">
               Tech Stack
             </dt>
             <dd class="sm:col-span-2">
@@ -102,7 +106,7 @@ useSeoMeta({
                 <li
                   v-for="tech in project.stack"
                   :key="tech.name"
-                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors duration-200"
+                  class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-theme-border font-mono text-xs text-theme-secondary hover:border-theme-border-hover hover:text-theme-text transition-colors duration-200"
                 >
                   <Icon
                     :name="tech.icon"
@@ -119,7 +123,7 @@ useSeoMeta({
 
         <div
           v-if="project.demoUrl || project.repoUrl"
-          class="border-t border-neutral-200 dark:border-neutral-800 pt-8 flex flex-wrap gap-4"
+          class="border-t border-theme-border pt-8 flex flex-wrap gap-4"
         >
           <NuxtLink
             v-if="project.demoUrl"
@@ -127,7 +131,7 @@ useSeoMeta({
             external
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-neutral-900 text-neutral-50 dark:bg-neutral-50 dark:text-neutral-950 font-mono text-xs hover:bg-teal-600 dark:hover:bg-teal-400 dark:hover:text-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-theme-cta-bg text-theme-cta-text hover:bg-theme-accent hover:text-theme-cta-hover-text font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <span>Live Demo</span>
             <span aria-hidden="true">↗</span>
@@ -138,7 +142,7 @@ useSeoMeta({
             external
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded border border-neutral-200 dark:border-neutral-800 font-mono text-xs text-neutral-900 dark:text-neutral-50 hover:bg-neutral-50 dark:hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded border border-theme-border text-theme-secondary hover:text-theme-text hover:bg-theme-hover hover:border-theme-border-hover font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <span>Source Code</span>
             <span aria-hidden="true">↗</span>

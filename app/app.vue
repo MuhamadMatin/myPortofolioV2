@@ -1,15 +1,20 @@
 <script setup lang="ts">
-const { initTheme } = useTheme();
+const { initTheme } = useTheme()
+
+useHead({
+  bodyAttrs: {
+    class:
+      'bg-theme-bg text-theme-text font-sans antialiased selection:bg-theme-accent/15 selection:text-theme-accent transition-colors duration-200'
+  }
+})
 
 onMounted(() => {
-  initTheme();
-});
+  initTheme()
+})
 </script>
 
 <template>
-  <div
-    class="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50 font-sans antialiased selection:bg-teal-500/15 selection:text-teal-600 dark:selection:text-teal-400 transition-colors duration-200"
-  >
+  <div>
     <NuxtRouteAnnouncer />
     <NuxtPage />
   </div>

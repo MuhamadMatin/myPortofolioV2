@@ -1,32 +1,31 @@
 <script setup lang="ts">
-import { achievements, type AchievementItem } from "~/data/portfolio";
+import { achievements, type AchievementItem } from '~/data/portfolio'
 
-const route = useRoute();
-const slug = computed<string>(() => String(route.params.slug ?? ""));
+const route = useRoute()
+const slug = computed<string>(() => String(route.params.slug ?? ''))
 
 const achievement = computed<AchievementItem | undefined>(() =>
-  achievements.find((item) => item.slug === slug.value),
-);
+  achievements.find((item) => item.slug === slug.value)
+)
 
 if (!achievement.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Achievement not found",
-  });
+    statusMessage: 'Achievement not found'
+  })
 }
 
 useSeoMeta({
-  title: () =>
-    `${achievement.value?.title ?? "Achievement"} — muhamadmatin.my.id`,
+  title: () => `${achievement.value?.title ?? 'Achievement'} — muhamadmatin.my.id`,
   description: () =>
-    `${achievement.value?.title ?? ""} · ${achievement.value?.organizer ?? ""} (${achievement.value?.period ?? ""})`,
-  ogImage: () => achievement.value?.image ?? "",
-});
+    `${achievement.value?.title ?? ''} · ${achievement.value?.organizer ?? ''} (${achievement.value?.period ?? ''})`,
+  ogImage: () => achievement.value?.image ?? ''
+})
 </script>
 
 <template>
   <div
-    class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x lg:border-neutral-200 dark:lg:border-neutral-800"
+    class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
     <Navbar active-section="achievements" />
 
@@ -35,10 +34,10 @@ useSeoMeta({
         v-if="achievement"
         class="px-5 md:px-10 lg:px-14 py-14 md:py-20 lg:py-24 max-w-4xl"
       >
-        <div class="mb-8 font-mono text-xs text-neutral-500">
+        <div class="mb-8 font-mono text-xs text-theme-muted">
           <NuxtLink
             to="/achievements"
-            class="inline-flex items-center gap-2 min-h-11 hover:text-teal-600 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 hover:text-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <Icon name="lucide:arrow-left" class="w-4 h-4" aria-hidden="true" />
             <span>All achievements</span>
@@ -47,14 +46,14 @@ useSeoMeta({
 
         <header class="mb-8">
           <h1
-            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-neutral-900 dark:text-neutral-50"
+            class="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight tracking-tighter text-theme-text"
           >
             {{ achievement.title }}
           </h1>
         </header>
 
         <div
-          class="aspect-video mb-8 border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 overflow-hidden"
+          class="aspect-video mb-8 border border-theme-border bg-theme-elevated overflow-hidden"
         >
           <NuxtImg
             :src="achievement.image"
@@ -65,33 +64,35 @@ useSeoMeta({
 
         <p
           v-if="achievement.category"
-          class="text-sm md:text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400 mb-8"
+          class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-8"
         >
           Category: {{ achievement.category }}
         </p>
 
         <dl
-          class="border-t border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-800 font-mono text-xs"
+          class="border-t border-theme-border divide-y divide-theme-border font-mono text-xs"
         >
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="text-neutral-500 uppercase tracking-widest">Issuer</dt>
-            <dd class="sm:col-span-2 text-neutral-900 dark:text-neutral-50">
+            <dt class="uppercase tracking-widest text-theme-muted">
+              Issuer
+            </dt>
+            <dd class="sm:col-span-2 text-theme-text">
               {{ achievement.organizer }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="text-neutral-500 uppercase tracking-widest">
+            <dt class="uppercase tracking-widest text-theme-muted">
               Validity / Date
             </dt>
-            <dd class="sm:col-span-2 text-neutral-900 dark:text-neutral-50">
+            <dd class="sm:col-span-2 text-theme-text">
               {{ achievement.period }}
             </dd>
           </div>
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <dt class="text-neutral-500 uppercase tracking-widest">
+            <dt class="uppercase tracking-widest text-theme-muted">
               Credential ID
             </dt>
-            <dd class="sm:col-span-2 text-neutral-900 dark:text-neutral-50">
+            <dd class="sm:col-span-2 text-theme-text">
               {{ achievement.credential }}
             </dd>
           </div>
@@ -99,10 +100,10 @@ useSeoMeta({
             v-if="achievement.position"
             class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2"
           >
-            <dt class="text-neutral-500 uppercase tracking-widest">
+            <dt class="uppercase tracking-widest text-theme-muted">
               Recognition
             </dt>
-            <dd class="sm:col-span-2 text-teal-600 dark:text-teal-400">
+            <dd class="sm:col-span-2 text-theme-accent">
               {{ achievement.position }}
             </dd>
           </div>
@@ -110,14 +111,14 @@ useSeoMeta({
 
         <div
           v-if="achievement.credentialUrl"
-          class="border-t border-neutral-200 dark:border-neutral-800 pt-8"
+          class="border-t border-theme-border pt-8"
         >
           <NuxtLink
             :to="achievement.credentialUrl"
             external
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-neutral-900 text-neutral-50 dark:bg-neutral-50 dark:text-neutral-950 font-mono text-xs hover:bg-teal-600 dark:hover:bg-teal-400 dark:hover:text-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+            class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded bg-theme-cta-bg text-theme-cta-text hover:bg-theme-accent hover:text-theme-cta-hover-text font-mono text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent transition-colors duration-200"
           >
             <span>Verify Credential</span>
             <span aria-hidden="true">↗</span>
