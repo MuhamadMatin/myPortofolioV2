@@ -11,6 +11,10 @@ export default defineNuxtConfig({
     '@nuxtjs/seo'
   ],
 
+  tailwindcss: {
+    cssPath: '~/assets/css/app.css'
+  },
+
   site: {
     url: 'https://muhamadmatin.my.id',
     name: 'muhamadmatin.my.id',
