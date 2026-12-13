@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* LIGHT */
+  :root,
+  html[data-theme="light"] {
+    --theme-bg: 255 255 255; /* white */
+    --theme-surface: 255 255 255; /* white */
+    --theme-elevated: 250 250 250; /* neutral-50 */
+    --theme-hover: 250 250 250; /* neutral-50 */
+    --theme-border: 229 229 229; /* neutral-200 */
+    --theme-border-strong: 212 212 212; /* neutral-300 */
+    --theme-border-hover: 163 163 163; /* neutral-400 */
+    --theme-text: 23 23 23; /* neutral-900 */
+    --theme-secondary: 82 82 82; /* neutral-600 */
+    --theme-muted: 115 115 115; /* neutral-500 */
+    --theme-accent: 13 148 136; /* teal-600 */
+    --theme-accent-nav: 15 118 110; /* teal-700 */
+    --theme-cta-bg: 23 23 23; /* neutral-900 */
+    --theme-cta-text: 250 250 250; /* neutral-50 */
+    --theme-cta-hover-text: 250 250 250; /* neutral-50 */
+  }
+
+  /* CHARCOAL */
+  html[data-theme="dark-charcoal"] {
+    --theme-bg: 23 23 23; /* neutral-900 */
+    --theme-surface: 23 23 23; /* neutral-900 */
+    --theme-elevated: 38 38 38; /* neutral-800 */
+    --theme-hover: 38 38 38; /* neutral-800 */
+    --theme-border: 38 38 38; /* neutral-800 */
+    --theme-border-strong: 64 64 64; /* neutral-700 */
+    --theme-border-hover: 115 115 115; /* neutral-500 */
+    --theme-text: 250 250 250; /* neutral-50 */
+    --theme-secondary: 212 212 212; /* neutral-300 */
+    --theme-muted: 163 163 163; /* neutral-400 */
+    --theme-accent: 45 212 191; /* teal-400 */
+    --theme-accent-nav: 94 234 212; /* teal-300 */
+    --theme-cta-bg: 250 250 250; /* neutral-50 */
+    --theme-cta-text: 23 23 23; /* neutral-900 */
+    --theme-cta-hover-text: 10 10 10; /* neutral-950 */
+  }
+
+  /* COOL */
+  html[data-theme="dark-cool"] {
+    --theme-bg: 24 24 27; /* zinc-900 */
+    --theme-surface: 24 24 27; /* zinc-900 */
+    --theme-elevated: 39 39 42; /* zinc-800 */
+    --theme-hover: 39 39 42; /* zinc-800 */
+    --theme-border: 39 39 42; /* zinc-800 */
+    --theme-border-strong: 63 63 70; /* zinc-700 */
+    --theme-border-hover: 113 113 122; /* zinc-500 */
+    --theme-text: 250 250 250; /* zinc-50 */
+    --theme-secondary: 212 212 216; /* zinc-300 */
+    --theme-muted: 161 161 170; /* zinc-400 */
+    --theme-accent: 45 212 191; /* teal-400 */
+    --theme-accent-nav: 94 234 212; /* teal-300 */
+    --theme-cta-bg: 250 250 250; /* zinc-50 */
+    --theme-cta-text: 24 24 27; /* zinc-900 */
+    --theme-cta-hover-text: 9 9 11; /* zinc-950 */
+  }
+
+  /* DARK */
+  html[data-theme="dark-current"] {
+    --theme-bg: 10 10 10; /* neutral-950 */
+    --theme-surface: 10 10 10; /* neutral-950 */
+    --theme-elevated: 23 23 23; /* neutral-900 */
+    --theme-hover: 23 23 23; /* neutral-900 */
+    --theme-border: 38 38 38; /* neutral-800 */
+    --theme-border-strong: 64 64 64; /* neutral-700 */
+    --theme-border-hover: 82 82 82; /* neutral-600 */
+    --theme-text: 250 250 250; /* neutral-50 */
+    --theme-secondary: 163 163 163; /* neutral-400 */
+    --theme-muted: 163 163 163; /* neutral-400 */
+    --theme-accent: 45 212 191; /* teal-400 */
+    --theme-accent-nav: 94 234 212; /* teal-300 */
+    --theme-cta-bg: 250 250 250; /* neutral-50 */
+    --theme-cta-text: 10 10 10; /* neutral-950 */
+    --theme-cta-hover-text: 10 10 10; /* neutral-950 */
+  }
+
+  /* OLED SOFT */
+  html[data-theme="oled-soft"] {
+    --theme-bg: 0 0 0; /* black */
+    --theme-surface: 0 0 0; /* black */
+    --theme-elevated: 10 10 10; /* neutral-950 */
+    --theme-hover: 10 10 10; /* neutral-950 */
+    --theme-border: 23 23 23; /* neutral-900 */
+    --theme-border-strong: 38 38 38; /* neutral-800 */
+    --theme-border-hover: 64 64 64; /* neutral-700 */
+    --theme-text: 229 229 229; /* neutral-200 */
+    --theme-secondary: 163 163 163; /* neutral-400 */
+    --theme-muted: 163 163 163; /* neutral-400 */
+    --theme-accent: 45 212 191; /* teal-400 */
+    --theme-accent-nav: 45 212 191; /* teal-400 */
+    --theme-cta-bg: 229 229 229; /* neutral-200 */
+    --theme-cta-text: 0 0 0; /* black */
+    --theme-cta-hover-text: 0 0 0; /* black */
+  }
+
+  /* OLED CRISP */
+  html[data-theme="oled-crisp"] {
+    --theme-bg: 0 0 0; /* black */
+    --theme-surface: 0 0 0; /* black */
+    --theme-elevated: 10 10 10; /* neutral-950 */
+    --theme-hover: 10 10 10; /* neutral-950 */
+    --theme-border: 38 38 38; /* neutral-800 */
+    --theme-border-strong: 64 64 64; /* neutral-700 */
+    --theme-border-hover: 82 82 82; /* neutral-600 */
+    --theme-text: 250 250 250; /* neutral-50 */
+    --theme-secondary: 163 163 163; /* neutral-400 */
+    --theme-muted: 163 163 163; /* neutral-400 */
+    --theme-accent: 45 212 191; /* teal-400 */
+    --theme-accent-nav: 94 234 212; /* teal-300 */
+    --theme-cta-bg: 250 250 250; /* neutral-50 */
+    --theme-cta-text: 0 0 0; /* black */
+    --theme-cta-hover-text: 0 0 0; /* black */
+  }
+
+  /* OLED STEALTH */
+  html[data-theme="oled-stealth"] {
+    --theme-bg: 0 0 0; /* black */
+    --theme-surface: 0 0 0; /* black */
+    --theme-elevated: 0 0 0; /* black */
+    --theme-hover: 0 0 0; /* black (no fill on hover) */
+    --theme-border: 23 23 23; /* neutral-900 */
+    --theme-border-strong: 38 38 38; /* neutral-800 */
+    --theme-border-hover: 64 64 64; /* neutral-700 */
+    --theme-text: 212 212 212; /* neutral-300 */
+    --theme-secondary: 163 163 163; /* neutral-400 */
+    --theme-muted: 163 163 163; /* neutral-400 */
+    --theme-accent: 20 184 166; /* teal-500 */
+    --theme-accent-nav: 20 184 166; /* teal-500 */
+    --theme-cta-bg: 212 212 212; /* neutral-300 */
+    --theme-cta-text: 0 0 0; /* black */
+    --theme-cta-hover-text: 0 0 0; /* black */
+  }
+}
