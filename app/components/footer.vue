@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { siteProfile, socialLinks } from "~/data/portfolio";
+import { siteProfile } from "~/data/portfolio";
 
-const { isDark, toggleTheme } = useTheme();
-const videoFailed = ref<boolean>(false);
+const { themeLabel, themeIcon, nextThemeLabel, toggleTheme } = useTheme();
 
 const scrollToTop = () => {
   if (!import.meta.client) return;
@@ -19,25 +18,23 @@ const scrollToTop = () => {
 <template>
   <footer
     id="footer"
-    class="relative w-full bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 border-t border-neutral-200 dark:border-neutral-800 pt-20 md:pt-28 overflow-hidden transition-colors duration-200"
+    class="relative w-full bg-theme-surface text-theme-text border-t border-theme-border pt-20 overflow-hidden transition-colors duration-200"
   >
     <button
       type="button"
-      :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-      class="lg:hidden absolute top-0 right-0 md:top-0 md:right-0 inline-flex items-center justify-center w-11 h-11 md:w-10 md:h-10 rounded text-neutral-600 dark:text-neutral-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-500/10 dark:hover:bg-teal-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500 transition-colors duration-200"
+      :title="`Switch theme to ${nextThemeLabel}`"
+      :aria-label="`Current theme: ${themeLabel}. Switch to ${nextThemeLabel}`"
+      class="lg:hidden absolute top-2 right-3 md:top-3 md:right-4 inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded font-mono text-xs tracking-wide text-theme-secondary hover:text-theme-accent-nav hover:bg-theme-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
       @click="toggleTheme"
     >
-      <Icon
-        :name="isDark ? 'lucide:sun' : 'lucide:moon'"
-        class="w-4 h-4"
-        aria-hidden="true"
-      />
+      <Icon :name="themeIcon" class="w-4 h-4" aria-hidden="true" />
+      <span>{{ themeLabel }}</span>
     </button>
 
-    <div class="px-5 md:px-10 lg:px-14">
+    <div class="px-5 md:px-10 lg:px-14 -mb-2 md:-mb-4">
       <div class="text-center overflow-hidden select-none">
         <p
-          class="font-sans font-light text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-tighter text-neutral-900 dark:text-neutral-50"
+          class="font-sans font-light text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-tighter text-theme-text"
         >
           {{ siteProfile.nickname }}
         </p>
@@ -49,11 +46,11 @@ const scrollToTop = () => {
       class="absolute bottom-0 right-0 w-8 h-8 md:w-10 md:h-10 motion-reduce:hidden flex items-center justify-center hover:cursor-pointer"
     >
       <NuxtImg
-        @click="scrollToTop"
         :src="siteProfile.chipGifFallbackPath"
         alt=""
         loading="lazy"
         class="w-full h-full object-contain"
+        @click="scrollToTop"
       />
     </div>
   </footer>
