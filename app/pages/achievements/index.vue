@@ -175,7 +175,7 @@ setPageMeta({
               class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
               aria-hidden="true"
             />
-            <span>That's all, head back home</span>
+            <p>That's all, head back home</p>
           </NuxtLink>
         </div>
       </div>
