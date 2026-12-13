@@ -4,6 +4,15 @@ export interface TechItem {
   colorClass: string;
 }
 
+export interface SeoImageItem {
+  url: string;
+  secureUrl: string;
+  type: "image/jpeg";
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface NavItem {
   id: string;
   href: string;
@@ -178,9 +187,42 @@ const techCatalog = {
   },
 } satisfies Record<string, TechItem>;
 
+const siteUrl = "https://muhamadmatin.my.id";
+
+export const toAbsoluteUrl = (path: string): string =>
+  path.startsWith("http") ? path : `${siteUrl}${path}`;
+
+export const siteSeoImages: SeoImageItem[] = [
+  {
+    url: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
+    secureUrl: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
+    type: "image/jpeg",
+    width: 1376,
+    height: 768,
+    alt: "Call me Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
+  },
+  {
+    url: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
+    secureUrl: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
+    type: "image/jpeg",
+    width: 1024,
+    height: 1024,
+    alt: "Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
+  },
+  {
+    url: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
+    secureUrl: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
+    type: "image/jpeg",
+    width: 768,
+    height: 1376,
+    alt: "Call me Matin — Fullstack Web Developer Portfolio (muhamadmatin.my.id)",
+  },
+];
+
 export const siteProfile = {
   brand: "muhamadmatin",
   domain: "muhamadmatin.my.id",
+  siteUrl,
   nickname: "Matin",
   headlinePrimary: "Hi all👋",
   headlineMuted: "Call me Matin",
@@ -191,7 +233,11 @@ export const siteProfile = {
   ctaLabel: "Let's connect with me 🤝",
   email: "hello@muhamadmatin.my.id",
   copyrightYear: "2026",
-  ogImage: "/images/meta/thumbnail.webp",
+  ogImage: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
+  ogImageSquare: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
+  ogImageMobile: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
+  ogImageAlt:
+    "Call me Matin — Laravel Developer & Fullstack Developer (muhamadmatin.my.id)",
   chipVideoPath: "/video/chip.webm",
   chipGifFallbackPath: "/video/chip-unscreen.gif",
 };

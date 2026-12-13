@@ -94,6 +94,7 @@ export const useTheme = () => {
 
   return {
     theme,
+    isInitialized,
     isDark,
     isOled,
     themeLabel,
