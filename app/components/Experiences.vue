@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { experiences } from '~/data/portfolio'
+import { experiences } from "~/data/portfolio";
 </script>
 
 <template>
@@ -26,19 +26,25 @@ import { experiences } from '~/data/portfolio'
         class="-mx-5 px-5 md:-mx-10 md:px-10 lg:-mx-14 lg:px-14 py-7 md:py-8 hover:bg-theme-hover transition-colors duration-200 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
       >
         <div class="md:col-span-4">
-          <h3 class="text-base md:text-lg font-normal leading-snug tracking-tight text-theme-text">
+          <h3
+            class="text-base md:text-lg font-normal leading-snug tracking-tight text-theme-text"
+          >
             {{ item.company }}
           </h3>
-          <p class="font-mono text-xs leading-snug tracking-wide text-theme-muted mt-1">
+          <p
+            class="font-mono text-xs leading-snug tracking-wide text-theme-muted mt-1"
+          >
             {{ item.period }}
           </p>
         </div>
 
         <div class="md:col-span-8">
-          <p class="font-mono text-xs leading-snug tracking-wide text-theme-accent mb-2">
+          <p class="text-theme-accent mb-2">
             {{ item.role }}
           </p>
-          <p class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5">
+          <p
+            class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5"
+          >
             {{ item.summary }}
           </p>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { educations } from '~/data/portfolio'
+import { educations } from "~/data/portfolio";
 </script>
 
 <template>
@@ -26,23 +26,32 @@ import { educations } from '~/data/portfolio'
         class="-mx-5 px-5 md:-mx-10 md:px-10 lg:-mx-14 lg:px-14 py-7 md:py-8 hover:bg-theme-hover transition-colors duration-200 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
       >
         <div class="md:col-span-4">
-          <p class="font-mono text-xs leading-snug tracking-wide text-theme-muted">
+          <p
+            class="font-mono text-xs leading-snug tracking-wide text-theme-muted"
+          >
             {{ item.period }}
           </p>
         </div>
 
         <div class="md:col-span-8">
-          <h3 class="text-base md:text-lg font-normal leading-snug tracking-tight text-theme-text">
+          <h3
+            class="text-base md:text-lg font-normal leading-snug tracking-tight text-theme-text"
+          >
             {{ item.institution }}
           </h3>
-          <p class="font-mono text-xs leading-snug tracking-wide text-theme-accent mt-1 mb-3">
-            {{ item.degree }} · {{ item.vocational }}
+          <p class="text-theme-accent mt-1 mb-3">
+            {{ item.degree }} {{ item.vocational }}
           </p>
-          <p class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5">
+          <p
+            class="max-w-lg text-sm md:text-base font-normal leading-relaxed text-pretty text-theme-secondary mb-5"
+          >
             {{ item.summary }}
           </p>
 
-          <ul class="flex flex-wrap gap-2" aria-label="Core technologies learned">
+          <ul
+            class="flex flex-wrap gap-2"
+            aria-label="Core technologies learned"
+          >
             <li
               v-for="tech in item.stack"
               :key="tech.name"
