@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { projects } from "~/data/portfolio";
 
-useSeoMeta({
+const { setPageMeta } = useMeta();
+
+setPageMeta({
   title: "Projects — muhamadmatin.my.id",
   description:
     "All 14 full-stack web engineering projects, SaaS boilerplates, and interactive web applications built by Muhamad Matin.",

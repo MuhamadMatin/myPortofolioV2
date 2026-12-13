@@ -15,10 +15,12 @@ if (!project.value) {
   });
 }
 
-useSeoMeta({
+const { setPageMeta } = useMeta();
+
+setPageMeta({
   title: () => `${project.value?.title ?? "Project"} — muhamadmatin.my.id`,
   description: () => project.value?.summary ?? "",
-  ogImage: () => project.value?.image ?? "",
+  image: () => project.value?.image,
 });
 </script>
 

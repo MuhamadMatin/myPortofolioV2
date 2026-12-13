@@ -1,5 +1,8 @@
 <script setup lang="ts">
 const { initTheme } = useTheme()
+const { initSiteMeta } = useMeta()
+
+initSiteMeta()
 
 useHead({
   bodyAttrs: {

@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { siteProfile } from '~/data/portfolio'
+const { setPageMeta } = useMeta()
 
-useSeoMeta({
+setPageMeta({
   title: 'muhamadmatin — Full-Stack Web Developer',
   description:
     'Personal portfolio of Muhamad Matin — Full-Stack Web Developer in Surabaya, ID. Building fast, resilient, and human-centric web applications.',
   ogTitle: 'muhamadmatin — Full-Stack Web Developer',
   ogDescription:
-    'Building meaningful, user-centric web applications—one piece of code at a time.',
-  ogImage: siteProfile.ogImage
+    'Building meaningful, user-centric web applications—one piece of code at a time.'
 })
 </script>
 

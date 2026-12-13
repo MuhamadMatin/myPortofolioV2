@@ -15,11 +15,13 @@ if (!achievement.value) {
   })
 }
 
-useSeoMeta({
+const { setPageMeta } = useMeta()
+
+setPageMeta({
   title: () => `${achievement.value?.title ?? 'Achievement'} — muhamadmatin.my.id`,
   description: () =>
     `${achievement.value?.title ?? ''} · ${achievement.value?.organizer ?? ''} (${achievement.value?.period ?? ''})`,
-  ogImage: () => achievement.value?.image ?? ''
+  image: () => achievement.value?.image
 })
 </script>
 

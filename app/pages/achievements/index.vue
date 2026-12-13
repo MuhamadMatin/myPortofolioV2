@@ -17,7 +17,9 @@ const filteredAchievements = computed(() => {
   );
 });
 
-useSeoMeta({
+const { setPageMeta } = useMeta();
+
+setPageMeta({
   title: "Achievements & Certifications — muhamadmatin.my.id",
   description:
     "All 27 awards, microgrants, and verified engineering certifications earned by Muhamad Matin.",
