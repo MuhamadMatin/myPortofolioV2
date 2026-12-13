@@ -159,6 +159,19 @@ setPageMeta({
             </div>
           </article>
         </div>
+        <div class="mt-12 md:mt-16 pt-8 flex justify-center">
+          <NuxtLink
+            to="/achievements"
+            class="group inline-flex items-center gap-2 min-h-11 px-2 text-base md:text-lg text-theme-text hover:text-theme-accent underline underline-offset-4 decoration-theme-border-strong hover:decoration-theme-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-theme-accent transition-colors duration-200"
+          >
+            <span>Next: Achievements &amp; certifications</span>
+            <Icon
+              name="lucide:arrow-right"
+              class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </NuxtLink>
+        </div>
       </div>
 
       <Footer />
