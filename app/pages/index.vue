@@ -2,12 +2,12 @@
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: "Muhamad Matin — Laravel & Full-Stack Web Developer",
+  title: "Muhamad Matin | Laravel & Full-Stack Web Developer",
   description:
-    "Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer in Surabaya. See my work experience, Laravel and Nuxt projects, education, and certificates.",
-  ogTitle: "Muhamad Matin — Laravel & Full-Stack Web Developer",
+    "Muhamad Matin is a Laravel & Full-Stack Web Developer working with Vue.js, Nuxt, and MySQL. See past roles, 14 web projects, education, and certificates.",
+  ogTitle: "Muhamad Matin | Laravel & Full-Stack Web Developer",
   ogDescription:
-    "Laravel & Full-Stack Web Developer in Surabaya building practical web apps for businesses and teams with Laravel, Vue.js, Nuxt, and MySQL.",
+    "Past roles, 14 web projects, education, and certificates. Mostly Laravel, Vue.js, Nuxt, and MySQL.",
 });
 </script>
 

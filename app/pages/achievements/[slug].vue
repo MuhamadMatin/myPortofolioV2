@@ -18,11 +18,15 @@ if (!achievement.value) {
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: () =>
-    `${achievement.value?.title ?? "Achievement"} — muhamadmatin.my.id`,
-  description: () =>
-    `${achievement.value?.title ?? ""} ${achievement.value?.organizer ?? ""} (${achievement.value?.period ?? ""})`,
-  image: () => achievement.value?.image,
+  title: () => `${achievement.value?.title ?? "Achievement"} | Muhamad Matin`,
+  description: () => {
+    const item = achievement.value;
+    if (!item) return "";
+    if (item.position) {
+      return `${item.position} in ${item.title}, awarded by ${item.organizer} (${item.period}).`;
+    }
+    return `${item.title} certificate from ${item.organizer} (${item.period}).`;
+  },
 });
 </script>
 

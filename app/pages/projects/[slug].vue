@@ -18,9 +18,8 @@ if (!project.value) {
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: () => `${project.value?.title ?? "Project"} — muhamadmatin.my.id`,
+  title: () => `${project.value?.title ?? "Project"} | Muhamad Matin`,
   description: () => project.value?.summary ?? "",
-  image: () => project.value?.image,
 });
 </script>
 

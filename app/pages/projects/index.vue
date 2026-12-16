@@ -4,9 +4,9 @@ import { projects } from "~/data/portfolio";
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: "Projects — Muhamad Matin | Laravel & Full-Stack Web Developer",
+  title: "Projects | Muhamad Matin, Laravel & Full-Stack Web Developer",
   description:
-    "14 web projects by Muhamad Matin, including a Nuxt 4 SaaS starter, Laravel business systems, and JavaScript web tools.",
+    "14 web projects by Muhamad Matin, ranging from Diservisin and NuxtSaAS to Laravel coursework apps and small browser tools.",
 });
 </script>
 

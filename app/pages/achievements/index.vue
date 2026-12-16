@@ -20,9 +20,9 @@ const filteredAchievements = computed(() => {
 const { setPageMeta } = useMeta();
 
 setPageMeta({
-  title: "Achievements & Certifications — Muhamad Matin",
+  title: "Achievements & Certifications | Muhamad Matin",
   description:
-    "27 awards, microgrants, and technical certificates earned by Muhamad Matin across web development, databases, cloud, and data.",
+    "The 2025 Seed Microgrant Award plus 26 certificates from Dicoding, Codepolitan, HackerRank, Alibaba Cloud, and others.",
 });
 </script>
 
