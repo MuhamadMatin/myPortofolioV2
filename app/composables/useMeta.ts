@@ -1,8 +1,9 @@
 import {
   siteProfile,
+  siteSeoImageMap,
   siteSeoImages,
   socialLinks,
-  toAbsoluteUrl
+  type SeoImageVariant
 } from '~/data/portfolio'
 import type { ThemeMode } from '~/composables/useTheme'
 
@@ -17,7 +18,6 @@ export interface PageMetaInput {
   description: string | (() => string)
   ogTitle?: string | (() => string)
   ogDescription?: string | (() => string)
-  image?: string | (() => string | undefined)
 }
 
 const DEFAULT_FAVICON_SET: ThemeFaviconSet = {
@@ -67,9 +67,32 @@ const themeFaviconMap: Record<ThemeMode, ThemeFaviconSet> = {
 const resolveText = (value: string | (() => string)): string =>
   typeof value === 'function' ? value() : value
 
-const resolveImage = (value: string | (() => string | undefined)): string => {
-  const raw = typeof value === 'function' ? value() : value
-  return raw ? toAbsoluteUrl(raw) : siteProfile.ogImage
+const resolveSeoImageVariant = (userAgent: string): SeoImageVariant => {
+  if (/pinterest/i.test(userAgent)) return 'portrait'
+  if (/instagram|line-poker|\bline\//i.test(userAgent)) return 'square'
+  return 'landscape'
+}
+
+const appendVaryHeader = (
+  existing: string | number | string[] | undefined,
+  value: string
+): string => {
+  const parts = (
+    Array.isArray(existing)
+      ? existing
+      : existing !== undefined
+        ? [String(existing)]
+        : []
+  )
+    .flatMap((entry) => entry.split(','))
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+
+  if (!parts.some((entry) => entry.toLowerCase() === value.toLowerCase())) {
+    parts.push(value)
+  }
+
+  return parts.join(', ')
 }
 
 export const useMeta = () => {
@@ -106,6 +129,19 @@ export const useMeta = () => {
   })
 
   const initSiteMeta = () => {
+    const seoVariant = useState<SeoImageVariant>('seo-image-variant', () =>
+      import.meta.server
+        ? resolveSeoImageVariant(useRequestHeader('user-agent') ?? '')
+        : 'landscape'
+    )
+
+    if (import.meta.server) {
+      const varyHeader = useResponseHeader('vary')
+      varyHeader.value = appendVaryHeader(varyHeader.value, 'User-Agent')
+    }
+
+    const activeSeoImage = computed(() => siteSeoImageMap[seoVariant.value])
+
     useHead({
       link: [
         {
@@ -129,10 +165,15 @@ export const useMeta = () => {
       ogType: 'website',
       ogSiteName: siteProfile.domain,
       ogLocale: 'en_US',
-      ogImage: siteSeoImages,
+      ogImage: () => activeSeoImage.value.url,
+      ogImageSecureUrl: () => activeSeoImage.value.secureUrl,
+      ogImageType: () => activeSeoImage.value.type,
+      ogImageWidth: () => activeSeoImage.value.width,
+      ogImageHeight: () => activeSeoImage.value.height,
+      ogImageAlt: () => activeSeoImage.value.alt,
       twitterCard: 'summary_large_image',
-      twitterImage: siteProfile.ogImage,
-      twitterImageAlt: siteProfile.ogImageAlt
+      twitterImage: () => activeSeoImage.value.url,
+      twitterImageAlt: () => activeSeoImage.value.alt
     })
 
     useSchemaOrg([
@@ -149,7 +190,7 @@ export const useMeta = () => {
         name: siteProfile.domain,
         url: siteProfile.siteUrl,
         description:
-          'Portfolio of Muhamad Matin, a Laravel & Full-Stack Web Developer in Surabaya, Indonesia. Practical web applications built with Laravel, Vue.js, Nuxt, and MySQL.'
+          'Muhamad Matin is a Laravel & Full-Stack Web Developer working with Vue.js, Nuxt, and MySQL. Past roles, 14 web projects, and certificates.'
       }),
       defineWebPage({
         image: siteSeoImages.map((item) => item.url)
@@ -162,37 +203,13 @@ export const useMeta = () => {
     const resolvedOgDescription = () =>
       resolveText(input.ogDescription ?? input.description)
 
-    if (input.image !== undefined) {
-      const pageImage = input.image
-      const resolvedImageUrl = () => resolveImage(pageImage)
-
-      useSeoMeta({
-        title: input.title,
-        description: input.description,
-        ogTitle: resolvedOgTitle,
-        ogDescription: resolvedOgDescription,
-        ogImage: resolvedImageUrl,
-        ogImageAlt: resolvedOgTitle,
-        twitterCard: 'summary_large_image',
-        twitterTitle: resolvedOgTitle,
-        twitterDescription: resolvedOgDescription,
-        twitterImage: resolvedImageUrl,
-        twitterImageAlt: resolvedOgTitle
-      })
-      return
-    }
-
     useSeoMeta({
       title: input.title,
       description: input.description,
       ogTitle: resolvedOgTitle,
       ogDescription: resolvedOgDescription,
-      ogImage: siteSeoImages,
-      twitterCard: 'summary_large_image',
       twitterTitle: resolvedOgTitle,
-      twitterDescription: resolvedOgDescription,
-      twitterImage: siteProfile.ogImage,
-      twitterImageAlt: siteProfile.ogImageAlt
+      twitterDescription: resolvedOgDescription
     })
   }
 

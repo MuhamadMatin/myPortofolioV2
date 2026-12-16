@@ -4,6 +4,8 @@ export interface TechItem {
   colorClass: string;
 }
 
+export type SeoImageVariant = "landscape" | "square" | "portrait";
+
 export interface SeoImageItem {
   url: string;
   secureUrl: string;
@@ -189,35 +191,34 @@ const techCatalog = {
 
 const siteUrl = "https://muhamadmatin.my.id";
 
-export const toAbsoluteUrl = (path: string): string =>
-  path.startsWith("http") ? path : `${siteUrl}${path}`;
-
-export const siteSeoImages: SeoImageItem[] = [
-  {
-    url: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
-    secureUrl: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
+export const siteSeoImageMap: Record<SeoImageVariant, SeoImageItem> = {
+  landscape: {
+    url: `${siteUrl}/images/meta/og-landscape.jpg`,
+    secureUrl: `${siteUrl}/images/meta/og-landscape.jpg`,
     type: "image/jpeg",
-    width: 1376,
-    height: 768,
-    alt: "Muhamad Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
+    width: 1200,
+    height: 630,
+    alt: "Preview card for Muhamad Matin, Laravel & Full-Stack Web Developer, with a wireframe layout graphic and muhamadmatin.my.id.",
   },
-  {
-    url: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
-    secureUrl: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
+  square: {
+    url: `${siteUrl}/images/meta/og-square.jpg`,
+    secureUrl: `${siteUrl}/images/meta/og-square.jpg`,
     type: "image/jpeg",
-    width: 1024,
-    height: 1024,
-    alt: "Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
+    width: 1080,
+    height: 1080,
+    alt: "Square dark grid card for Matin, Laravel & Full-Stack Web Developer, with muhamadmatin.my.id and LinkedIn and GitHub handles.",
   },
-  {
-    url: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
-    secureUrl: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
+  portrait: {
+    url: `${siteUrl}/images/meta/og-portrait.jpg`,
+    secureUrl: `${siteUrl}/images/meta/og-portrait.jpg`,
     type: "image/jpeg",
     width: 768,
     height: 1376,
-    alt: "Muhamad Matin — Laravel & Full-Stack Web Developer portfolio",
+    alt: "Vertical dark grid card for Muhamad Matin, Laravel & Full-Stack Web Developer, with muhamadmatin.my.id.",
   },
-];
+};
+
+export const siteSeoImages: SeoImageItem[] = Object.values(siteSeoImageMap);
 
 export const siteProfile = {
   brand: "muhamadmatin",
@@ -233,11 +234,10 @@ export const siteProfile = {
   ctaLabel: "Let's connect with me 🤝",
   email: "hello@muhamadmatin.my.id",
   copyrightYear: "2026",
-  ogImage: `${siteUrl}/images/meta/thumbnail_desktop.jpeg`,
-  ogImageSquare: `${siteUrl}/images/meta/thumbnail_square.jpeg`,
-  ogImageMobile: `${siteUrl}/images/meta/thumbnail_mobile.jpeg`,
-  ogImageAlt:
-    "Muhamad Matin — Laravel & Full-Stack Web Developer (muhamadmatin.my.id)",
+  ogImage: siteSeoImageMap.landscape.url,
+  ogImageSquare: siteSeoImageMap.square.url,
+  ogImageMobile: siteSeoImageMap.portrait.url,
+  ogImageAlt: siteSeoImageMap.landscape.alt,
   chipVideoPath: "/video/chip.webm",
   chipGifFallbackPath: "/video/chip-unscreen.gif",
 };
