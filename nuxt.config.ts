@@ -47,6 +47,7 @@ export default defineNuxtConfig({
           type: "image/svg+xml",
           href: "/favicon_screen_adactive.svg",
         },
+        { rel: "preconnect", href: "https://assets.muhamadmatin.my.id" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
           rel: "preconnect",

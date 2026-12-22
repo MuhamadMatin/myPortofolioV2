@@ -190,6 +190,7 @@ const techCatalog = {
 } satisfies Record<string, TechItem>;
 
 const siteUrl = "https://muhamadmatin.my.id";
+const assetsUrl = "https://assets.muhamadmatin.my.id";
 
 export const siteSeoImageMap: Record<SeoImageVariant, SeoImageItem> = {
   landscape: {
@@ -238,8 +239,8 @@ export const siteProfile = {
   ogImageSquare: siteSeoImageMap.square.url,
   ogImageMobile: siteSeoImageMap.portrait.url,
   ogImageAlt: siteSeoImageMap.landscape.alt,
-  chipVideoPath: "/video/chip.webm",
-  chipGifFallbackPath: "/video/chip-unscreen.gif",
+  chipVideoPath: `${assetsUrl}/video/chip.webm`,
+  chipGifFallbackPath: `${assetsUrl}/video/chip-unscreen.gif`,
 };
 
 export const navItems: NavItem[] = [
@@ -370,7 +371,7 @@ export const projects: ProjectItem[] = [
     category: "AI SAAS BOILERPLATE",
     summary:
       "A Nuxt 4 starter template for launching AI SaaS products without rebuilding the core plumbing. It includes Google Gemini tools, Polar subscriptions with freemium usage limits, Better Auth, Cloudinary image uploads, and a Turso database with Prisma.",
-    image: "/images/projects/nuxt-saas.webp",
+    image: `${assetsUrl}/projects/nuxt-saas.webp`,
     stack: [
       techCatalog.nuxt,
       techCatalog.prisma,
@@ -390,7 +391,7 @@ export const projects: ProjectItem[] = [
     category: "OPERATIONS & INVENTORY",
     summary:
       "Mobile phone repair counters used to track service jobs on paper. Diservisin moves inventory and repair records online, currently supporting 3 counters with plans to expand to 17+ branches.",
-    image: "/images/projects/diservisin.webp",
+    image: `${assetsUrl}/projects/diservisin.webp`,
     stack: [
       techCatalog.laravel,
       techCatalog.jquery,
@@ -407,7 +408,7 @@ export const projects: ProjectItem[] = [
     category: "INTERACTIVE MATH",
     summary:
       "Turns static calculus presentation slides into live graphs in the browser. Students can change variables on the fly and watch functions respond in real time during coursework.",
-    image: "/images/projects/calculus.webp",
+    image: `${assetsUrl}/projects/calculus.webp`,
     stack: [techCatalog.html, techCatalog.javascript, techCatalog.tailwind],
     demoUrl: "https://muhamadmatin.github.io/calculus",
     repoUrl: "https://github.com/MuhamadMatin/calculus",
@@ -419,7 +420,7 @@ export const projects: ProjectItem[] = [
     category: "DIGITAL READING",
     summary:
       "A digital book catalog built with Laravel, Livewire, and MySQL to make browsing and reading simpler online. Livewire keeps search and page updates quick without full page reloads.",
-    image: "/images/projects/science.webp",
+    image: `${assetsUrl}/projects/science.webp`,
     stack: [
       techCatalog.laravel,
       techCatalog.livewire,
@@ -436,7 +437,7 @@ export const projects: ProjectItem[] = [
     category: "EDUTECH CBT",
     summary:
       "Built with Laravel 11 and MySQL during the Build With Angga (BWA) curriculum. Admins manage question banks while students take timed exams and check their scores right away.",
-    image: "/images/projects/exam.webp",
+    image: `${assetsUrl}/projects/exam.webp`,
     stack: [
       techCatalog.laravel,
       techCatalog.dbeaver,
@@ -452,7 +453,7 @@ export const projects: ProjectItem[] = [
     category: "EDUTECH LMS",
     summary:
       "Course creation, student enrollment, and step-by-step lesson progress in one Laravel 11 app. Built with MySQL as part of the Build With Angga (BWA) curriculum.",
-    image: "/images/projects/course.webp",
+    image: `${assetsUrl}/projects/course.webp`,
     stack: [
       techCatalog.laravel,
       techCatalog.dbeaver,
@@ -468,7 +469,7 @@ export const projects: ProjectItem[] = [
     category: "WEB APPLICATION",
     summary:
       "Rebuilt my earlier photo search tool in Nuxt with the Pexels API. Nuxt Image, Google Fonts, and Nuxt Security keep high-resolution photos lazy-loaded without slowing the page.",
-    image: "/images/projects/image-remake.webp",
+    image: `${assetsUrl}/projects/image-remake.webp`,
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://imagenuxt.netlify.app",
     repoUrl: "https://github.com/MuhamadMatin/imageNuxt",
@@ -480,7 +481,7 @@ export const projects: ProjectItem[] = [
     category: "CONTENT PLATFORM",
     summary:
       "Markdown blogging built on Nuxt Content to practice structuring posts with .md, .yml, and .json files. Readers can filter by category or search across full article text.",
-    image: "/images/projects/blog.webp",
+    image: `${assetsUrl}/projects/blog.webp`,
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://blogwithnuxt.netlify.app",
     repoUrl: "https://github.com/MuhamadMatin/learnNuxtBlog",
@@ -492,7 +493,7 @@ export const projects: ProjectItem[] = [
     category: "DASHBOARD",
     summary:
       "A small Nuxt dashboard that pulls current weather forecasts by city from a live weather API. Enter a city name to see temperature, sky conditions, and location details.",
-    image: "/images/projects/weather.webp",
+    image: `${assetsUrl}/projects/weather.webp`,
     stack: [techCatalog.nuxt, techCatalog.tailwind],
     demoUrl: "https://weathernwithuxt.netlify.app",
     repoUrl: "https://github.com/MuhamadMatin/weatherNuxt",
@@ -504,7 +505,7 @@ export const projects: ProjectItem[] = [
     category: "INTERACTIVE WEB",
     summary:
       "Tests typing speed straight in the browser with plain HTML, CSS, and JavaScript. Random words feed onto the screen while WPM and accuracy update as you type.",
-    image: "/images/projects/typing.webp",
+    image: `${assetsUrl}/projects/typing.webp`,
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/TypingText",
     repoUrl: "https://github.com/MuhamadMatin/TypingText",
@@ -516,7 +517,7 @@ export const projects: ProjectItem[] = [
     category: "MEDIA DISCOVERY",
     summary:
       "Connects to the Unsplash API using plain HTML, CSS, and JavaScript. Type a keyword to pull matching photos or browse collections in a simple grid.",
-    image: "/images/projects/image.webp",
+    image: `${assetsUrl}/projects/image.webp`,
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/ImageSearch",
     repoUrl: "https://github.com/MuhamadMatin/ImageSearch",
@@ -528,7 +529,7 @@ export const projects: ProjectItem[] = [
     category: "CREATIVE UTILITY",
     summary:
       "Generates random color palettes in the browser using HTML, CSS, and JavaScript. You can preview combinations and copy hex codes with one click.",
-    image: "/images/projects/color.webp",
+    image: `${assetsUrl}/projects/color.webp`,
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/colorGenerate",
     repoUrl: "https://github.com/MuhamadMatin/colorGenerate",
@@ -540,7 +541,7 @@ export const projects: ProjectItem[] = [
     category: "DEVELOPER TOOL",
     summary:
       "A live HTML, CSS, and JavaScript playground that runs straight in the browser with no setup. Changes appear immediately in a side-by-side preview panel.",
-    image: "/images/projects/code.webp",
+    image: `${assetsUrl}/projects/code.webp`,
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/CodeEditor",
     repoUrl: "https://github.com/MuhamadMatin/CodeEditor",
@@ -552,7 +553,7 @@ export const projects: ProjectItem[] = [
     category: "WEB UTILITY",
     summary:
       "Converts any text or URL into a scannable QR code through the goqr.me API. Built with plain HTML, CSS, and JavaScript, with instant image download.",
-    image: "/images/projects/qr.webp",
+    image: `${assetsUrl}/projects/qr.webp`,
     stack: [techCatalog.html, techCatalog.css, techCatalog.javascript],
     demoUrl: "https://muhamadmatin.github.io/GenerateQR",
     repoUrl: "https://github.com/MuhamadMatin/GenerateQR",
@@ -601,7 +602,7 @@ export const achievements: AchievementItem[] = [
     credential: "2428/LIT01/TUKS/2025",
     organizer: "Telkom University Surabaya",
     period: "Des 2025",
-    image: "/images/achivments/IndoDev.webp",
+    image: `${assetsUrl}/achievements/IndoDev.webp`,
     credentialUrl:
       "https://drive.google.com/file/d/1153-OxCFVGCq-TQjblNr-aY5YrQejXDR/view?usp=sharing",
   },
@@ -613,7 +614,7 @@ export const achievements: AchievementItem[] = [
     credential: "1RXY26K5MXVM",
     organizer: "Dicoding",
     period: "Okt 2024 – Okt 2027",
-    image: "/images/achivments/phyton.webp",
+    image: `${assetsUrl}/achievements/phyton.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/1RXY26K5MXVM",
   },
   {
@@ -624,7 +625,7 @@ export const achievements: AchievementItem[] = [
     credential: "1ED5CE727AFE",
     organizer: "HackerRank",
     period: "Okt 2024",
-    image: "/images/achivments/problem_solving.webp",
+    image: `${assetsUrl}/achievements/problem_solving.webp`,
     credentialUrl:
       "https://www.hackerrank.com/certificates/iframe/1ed5ce727afe",
   },
@@ -636,7 +637,7 @@ export const achievements: AchievementItem[] = [
     credential: "4EXG7E7EEPRL",
     organizer: "Dicoding",
     period: "Sep 2024 – Sep 2027",
-    image: "/images/achivments/data_science.webp",
+    image: `${assetsUrl}/achievements/data_science.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/4EXG7E7EEPRL",
   },
   {
@@ -647,7 +648,7 @@ export const achievements: AchievementItem[] = [
     credential: "GRX54N7K3P0M",
     organizer: "Dicoding",
     period: "Sep 2024 – Sep 2027",
-    image: "/images/achivments/sql.webp",
+    image: `${assetsUrl}/achievements/sql.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/GRX54N7K3P0M",
   },
   {
@@ -658,7 +659,7 @@ export const achievements: AchievementItem[] = [
     credential: "yc9v9inbwZ",
     organizer: "BuildWithAngga",
     period: "Sep 2024",
-    image: "/images/achivments/cbt.webp",
+    image: `${assetsUrl}/achievements/cbt.webp`,
   },
   {
     slug: "bwa-laravel-11-online-course",
@@ -668,7 +669,7 @@ export const achievements: AchievementItem[] = [
     credential: "We0axe6tcu",
     organizer: "BuildWithAngga",
     period: "Sep 2024",
-    image: "/images/achivments/course.webp",
+    image: `${assetsUrl}/achievements/course.webp`,
   },
   {
     slug: "codepolitan-auth-express",
@@ -678,7 +679,7 @@ export const achievements: AchievementItem[] = [
     credential: "73ZTSRL",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/expressauth.webp",
+    image: `${assetsUrl}/achievements/expressauth.webp`,
     credentialUrl: "https://codepolitan.com/c/HDH1S8L",
   },
   {
@@ -689,7 +690,7 @@ export const achievements: AchievementItem[] = [
     credential: "C6DXHNW",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/mongoexpress.webp",
+    image: `${assetsUrl}/achievements/mongoexpress.webp`,
     credentialUrl: "https://codepolitan.com/c/HDH1S8L",
   },
   {
@@ -700,7 +701,7 @@ export const achievements: AchievementItem[] = [
     credential: "C6DXHNW",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/relasimongo.webp",
+    image: `${assetsUrl}/achievements/relasimongo.webp`,
     credentialUrl: "https://codepolitan.com/c/OLKON7Z",
   },
   {
@@ -711,7 +712,7 @@ export const achievements: AchievementItem[] = [
     credential: "C6DXHNW",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/jsmongo.webp",
+    image: `${assetsUrl}/achievements/jsmongo.webp`,
     credentialUrl: "https://codepolitan.com/c/YAUX6CC",
   },
   {
@@ -722,7 +723,7 @@ export const achievements: AchievementItem[] = [
     credential: "C6DXHNW",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/mongo.webp",
+    image: `${assetsUrl}/achievements/mongo.webp`,
     credentialUrl: "https://codepolitan.com/c/C6DXHNW",
   },
   {
@@ -733,7 +734,7 @@ export const achievements: AchievementItem[] = [
     credential: "GL3453805332",
     organizer: "Gamelab Indonesia",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/git.webp",
+    image: `${assetsUrl}/achievements/git.webp`,
     credentialUrl: "https://gamelab.id/certificate/GL3453805332",
   },
   {
@@ -744,7 +745,7 @@ export const achievements: AchievementItem[] = [
     credential: "PNFDGTU",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/restfull.webp",
+    image: `${assetsUrl}/achievements/restfull.webp`,
     credentialUrl: "https://codepolitan.com/c/PNFDGTU",
   },
   {
@@ -755,7 +756,7 @@ export const achievements: AchievementItem[] = [
     credential: "84CTEYF",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/express.webp",
+    image: `${assetsUrl}/achievements/express.webp`,
     credentialUrl: "https://codepolitan.com/c/84CTEYF",
   },
   {
@@ -766,7 +767,7 @@ export const achievements: AchievementItem[] = [
     credential: "H2QTNAW",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/node.webp",
+    image: `${assetsUrl}/achievements/node.webp`,
     credentialUrl: "https://codepolitan.com/c/H2QTNAW",
   },
   {
@@ -777,7 +778,7 @@ export const achievements: AchievementItem[] = [
     credential: "1WENAIV",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/vue3.webp",
+    image: `${assetsUrl}/achievements/vue3.webp`,
     credentialUrl: "https://codepolitan.com/c/1WENAIV",
   },
   {
@@ -788,7 +789,7 @@ export const achievements: AchievementItem[] = [
     credential: "PCZ3FB0",
     organizer: "Codepolitan",
     period: "Jun 2024 – Jun 2027",
-    image: "/images/achivments/ajax.webp",
+    image: `${assetsUrl}/achievements/ajax.webp`,
     credentialUrl: "https://codepolitan.com/c/PCZ3FB0",
   },
   {
@@ -799,7 +800,7 @@ export const achievements: AchievementItem[] = [
     credential: "ZWTUJWV",
     organizer: "Codepolitan",
     period: "Mei 2024 – Mei 2027",
-    image: "/images/achivments/jsdom.webp",
+    image: `${assetsUrl}/achievements/jsdom.webp`,
     credentialUrl: "https://codepolitan.com/c/ZWTUJWV",
   },
   {
@@ -810,7 +811,7 @@ export const achievements: AchievementItem[] = [
     credential: "B9TTI3Z",
     organizer: "Codepolitan",
     period: "Mei 2024 – Mei 2027",
-    image: "/images/achivments/js.webp",
+    image: `${assetsUrl}/achievements/js.webp`,
     credentialUrl: "https://codepolitan.com/c/B9TTI3Z",
   },
   {
@@ -821,7 +822,7 @@ export const achievements: AchievementItem[] = [
     credential: "K7OU1VU",
     organizer: "Codepolitan",
     period: "April 2024 – April 2027",
-    image: "/images/achivments/bootstrap.webp",
+    image: `${assetsUrl}/achievements/bootstrap.webp`,
     credentialUrl: "https://codepolitan.com/c/K7OU1VU",
   },
   {
@@ -832,7 +833,7 @@ export const achievements: AchievementItem[] = [
     credential: "RFTABOX",
     organizer: "Codepolitan",
     period: "April 2024 – April 2027",
-    image: "/images/achivments/css.webp",
+    image: `${assetsUrl}/achievements/css.webp`,
     credentialUrl: "https://codepolitan.com/c/RFTABOX",
   },
   {
@@ -843,7 +844,7 @@ export const achievements: AchievementItem[] = [
     credential: "KIE3AKG",
     organizer: "Codepolitan",
     period: "April 2024 – April 2027",
-    image: "/images/achivments/html.webp",
+    image: `${assetsUrl}/achievements/html.webp`,
     credentialUrl: "https://codepolitan.com/c/KIE3AKG",
   },
   {
@@ -854,7 +855,7 @@ export const achievements: AchievementItem[] = [
     credential: "ACCD0119700100008897",
     organizer: "Alibaba Cloud",
     period: "March 2024 – March 2027",
-    image: "/images/achivments/developer_clouder.webp",
+    image: `${assetsUrl}/achievements/developer_clouder.webp`,
   },
   {
     slug: "dicoding-visualisasi-data",
@@ -864,7 +865,7 @@ export const achievements: AchievementItem[] = [
     credential: "JMZV12J5RXN9",
     organizer: "Dicoding",
     period: "September 2023 – September 2025",
-    image: "/images/achivments/visualisasi_data.webp",
+    image: `${assetsUrl}/achievements/visualisasi_data.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/JMZV12J5RXN9",
   },
   {
@@ -875,7 +876,7 @@ export const achievements: AchievementItem[] = [
     credential: "0LZ0983QNZ65",
     organizer: "Dicoding",
     period: "August 2023 – August 2025",
-    image: "/images/achivments/logic_101.webp",
+    image: `${assetsUrl}/achievements/logic_101.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/0LZ0983QNZ65",
   },
   {
@@ -886,7 +887,7 @@ export const achievements: AchievementItem[] = [
     credential: "MRZMQO0O3PYQ",
     organizer: "Dicoding",
     period: "July 2023 – July 2025",
-    image: "/images/achivments/dasar_pengembangan_pemrograman.webp",
+    image: `${assetsUrl}/achievements/dasar_pengembangan_pemrograman.webp`,
     credentialUrl: "https://www.dicoding.com/certificates/MRZMQO0O3PYQ",
   },
 ];
