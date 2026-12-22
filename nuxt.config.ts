@@ -24,8 +24,7 @@ export default defineNuxtConfig({
   },
 
   image: {
-    provider: "none",
-    densities: [1],
+    domains: ["assets.muhamadmatin.my.id"],
   },
 
   icon: {
