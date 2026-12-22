@@ -23,6 +23,11 @@ export default defineNuxtConfig({
     defaultLocale: "en",
   },
 
+  image: {
+    provider: "none",
+    densities: [1],
+  },
+
   icon: {
     mode: "svg",
   },
