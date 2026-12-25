@@ -17,19 +17,24 @@ const filteredAchievements = computed(() => {
   );
 });
 
-const { setPageMeta } = useMeta();
-
-setPageMeta({
-  title: "Achievements & Certifications | Muhamad Matin",
-  description:
-    "The 2025 Seed Microgrant Award plus 26 certificates from Dicoding, Codepolitan, HackerRank, Alibaba Cloud, and others.",
-});
+const pageTitle = "Achievements & Certifications | Muhamad Matin";
+const pageDescription =
+  "The 2025 Seed Microgrant Award plus 26 certificates from Dicoding, Codepolitan, HackerRank, Alibaba Cloud, and others.";
 </script>
 
 <template>
   <div
     class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
+    <Head>
+      <Title>{{ pageTitle }}</Title>
+      <Meta name="description" :content="pageDescription" />
+      <Meta property="og:title" :content="pageTitle" />
+      <Meta property="og:description" :content="pageDescription" />
+      <Meta name="twitter:title" :content="pageTitle" />
+      <Meta name="twitter:description" :content="pageDescription" />
+    </Head>
+
     <Navbar active-section="achievements" />
 
     <main class="min-w-0 flex-1 flex flex-col justify-between">
@@ -99,7 +104,6 @@ setPageMeta({
                   :src="item.image"
                   :alt="item.title"
                   loading="lazy"
-                  sizes="sm:95vw md:46vw lg:460px"
                   class="w-full h-full object-cover"
                 />
               </NuxtLink>

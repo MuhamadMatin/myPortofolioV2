@@ -15,18 +15,16 @@ if (!achievement.value) {
   });
 }
 
-const { setPageMeta } = useMeta();
-
-setPageMeta({
-  title: () => `${achievement.value?.title ?? "Achievement"} | Muhamad Matin`,
-  description: () => {
-    const item = achievement.value;
-    if (!item) return "";
-    if (item.position) {
-      return `${item.position} in ${item.title}, awarded by ${item.organizer} (${item.period}).`;
-    }
-    return `${item.title} certificate from ${item.organizer} (${item.period}).`;
-  },
+const pageTitle = computed<string>(
+  () => `${achievement.value?.title ?? "Achievement"} | Muhamad Matin`,
+);
+const pageDescription = computed<string>(() => {
+  const item = achievement.value;
+  if (!item) return "";
+  if (item.position) {
+    return `${item.position} in ${item.title}, awarded by ${item.organizer} (${item.period}).`;
+  }
+  return `${item.title} certificate from ${item.organizer} (${item.period}).`;
 });
 </script>
 
@@ -34,6 +32,15 @@ setPageMeta({
   <div
     class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
+    <Head>
+      <Title>{{ pageTitle }}</Title>
+      <Meta name="description" :content="pageDescription" />
+      <Meta property="og:title" :content="pageTitle" />
+      <Meta property="og:description" :content="pageDescription" />
+      <Meta name="twitter:title" :content="pageTitle" />
+      <Meta name="twitter:description" :content="pageDescription" />
+    </Head>
+
     <Navbar active-section="achievements" />
 
     <main class="min-w-0 flex-1 flex flex-col justify-between">

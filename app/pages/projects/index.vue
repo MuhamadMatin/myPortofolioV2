@@ -1,19 +1,25 @@
 <script setup lang="ts">
 import { projects } from "~/data/portfolio";
 
-const { setPageMeta } = useMeta();
-
-setPageMeta({
-  title: "Projects | Muhamad Matin, Laravel & Full-Stack Web Developer",
-  description:
-    "14 web projects by Muhamad Matin, ranging from Diservisin and NuxtSaAS to Laravel coursework apps and small browser tools.",
-});
+const pageTitle =
+  "Projects | Muhamad Matin, Laravel & Full-Stack Web Developer";
+const pageDescription =
+  "14 web projects by Muhamad Matin, ranging from Diservisin and NuxtSaAS to Laravel coursework apps and small browser tools.";
 </script>
 
 <template>
   <div
     class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
+    <Head>
+      <Title>{{ pageTitle }}</Title>
+      <Meta name="description" :content="pageDescription" />
+      <Meta property="og:title" :content="pageTitle" />
+      <Meta property="og:description" :content="pageDescription" />
+      <Meta name="twitter:title" :content="pageTitle" />
+      <Meta name="twitter:description" :content="pageDescription" />
+    </Head>
+
     <Navbar active-section="projects" />
 
     <main class="min-w-0 flex-1 flex flex-col justify-between">
@@ -62,7 +68,6 @@ setPageMeta({
                   :src="project.image"
                   :alt="project.title"
                   loading="lazy"
-                  sizes="sm:95vw md:46vw lg:460px"
                   class="w-full h-full object-cover"
                 />
               </NuxtLink>

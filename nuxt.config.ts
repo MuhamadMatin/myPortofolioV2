@@ -45,12 +45,6 @@ export default defineNuxtConfig({
           sizes: "16x16 32x32 48x48",
           href: "/favicon.ico",
         },
-        {
-          key: "favicon-svg",
-          rel: "icon",
-          type: "image/svg+xml",
-          href: "/favicon_screen_adactive.svg",
-        },
         { rel: "preconnect", href: "https://assets.muhamadmatin.my.id" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {

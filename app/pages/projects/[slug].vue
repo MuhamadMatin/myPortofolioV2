@@ -15,18 +15,25 @@ if (!project.value) {
   });
 }
 
-const { setPageMeta } = useMeta();
-
-setPageMeta({
-  title: () => `${project.value?.title ?? "Project"} | Muhamad Matin`,
-  description: () => project.value?.summary ?? "",
-});
+const pageTitle = computed<string>(
+  () => `${project.value?.title ?? "Project"} | Muhamad Matin`,
+);
+const pageDescription = computed<string>(() => project.value?.summary ?? "");
 </script>
 
 <template>
   <div
     class="min-h-screen max-w-7xl mx-auto flex flex-col pb-16 md:pb-0 lg:flex-row lg:border-x border-theme-border"
   >
+    <Head>
+      <Title>{{ pageTitle }}</Title>
+      <Meta name="description" :content="pageDescription" />
+      <Meta property="og:title" :content="pageTitle" />
+      <Meta property="og:description" :content="pageDescription" />
+      <Meta name="twitter:title" :content="pageTitle" />
+      <Meta name="twitter:description" :content="pageDescription" />
+    </Head>
+
     <Navbar active-section="projects" />
 
     <main class="min-w-0 flex-1 flex flex-col justify-between">
